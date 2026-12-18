@@ -3,711 +3,291 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Myrven | Email retention systems for ecommerce shops</title>
-<meta name="description" content="Myrven sets up the automatic emails that bring an online shop's customers back: welcome, browse reminder, basket reminder, thank-you and reorder, and win-back. Written for your shop and looked after every month.">
+<title>Myrven | The emails that bring shoppers back to your shop</title>
+<meta name="description" content="Myrven builds and looks after the five automatic emails a small online shop needs: welcome, browse reminder, basket reminder, thank-you and reorder, and win-back. Written in your shop's voice, built in Klaviyo.">
 <!-- Locks the page down: own files only, no scripts at all, no form posts from this page -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#12305C">
-<!-- Favicons from brand/rebrand/logo/final -->
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="myrven-icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="myrven-icon-192.png">
 <link rel="apple-touch-icon" href="myrven-icon-180.png">
-<meta property="og:title" content="Myrven | Email retention systems for ecommerce shops">
-<meta property="og:description" content="The automatic emails that bring your customers back, set up and looked after for you.">
+<meta property="og:title" content="Myrven | The emails that bring shoppers back to your shop">
+<meta property="og:description" content="Five automatic emails for small online shops, written in your voice and looked after every month.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://myrven.co.uk/">
 <style>
-  /* Nunito, self-hosted from @fontsource/nunito 5.3.1 (latin subset), so no request leaves this site */
+  /* Brand faces, self-hosted: Nunito for the voice, DM Serif Display for numbers and prices */
   @font-face { font-family: "Nunito"; src: url("fonts/nunito-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Nunito"; src: url("fonts/nunito-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
   @font-face { font-family: "Nunito"; src: url("fonts/nunito-latin-900-normal.woff2") format("woff2"); font-weight: 900; font-display: swap; }
-  /* Two display faces used only inside the example emails, so each made-up shop looks like its own brand (Oswald and DM Serif Display, @fontsource 5.3.1) */
-  @font-face { font-family: "Oswald"; src: url("fonts/oswald-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
   @font-face { font-family: "DM Serif Display"; src: url("fonts/dm-serif-display-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
   :root {
-    /* Sky tangerine colourway (settled 10 Dec 2026) */
-    --sky: #CFEAFF;        /* light ground */
-    --ink: #12305C;        /* text on light, dark ground */
-    --tangerine: #FF7A00;  /* the one accent: buttons and key shapes, never on sky */
-    --cream: #FFF1C9;      /* soft ground, text on ink */
-    --blue: #3E78C9;       /* second colour: shapes and icons only */
-    --green: #2FBF71;      /* pop: shapes only */
-    /* Tints of ink used for depth; each checked for contrast */
-    --ink-soft: #34527F;   /* secondary text: 6.3:1 on sky, 7.0:1 on cream */
-    --ink-raised: #1F4479; /* cards on the ink ground: cream text 8.6:1 */
-    --font: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* Navy and white only, with sky blue for small highlights (Zach, 18 Dec 2026: no orange) */
+    --navy: #12305C; --navy-deep: #0C2346; --navy-raised: #1A3D70;
+    --sky: #8EC8FF; --white: #FFFFFF; --soft: #C9D8EE; --rule: #FFFFFF26;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--sky); color: var(--ink); font-family: var(--font); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--navy); color: var(--white); font-family: "Nunito", system-ui, sans-serif; font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-underline-offset: 3px; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  .label { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 12px; }
-  h1, h2, h3 { margin: 0; letter-spacing: -0.01em; }
-  h1 { font-weight: 900; font-size: clamp(40px, 6.2vw, 70px); line-height: 1.05; }
-  h2 { font-weight: 900; font-size: clamp(30px, 4.2vw, 44px); line-height: 1.08; }
-  h3 { font-weight: 700; font-size: 22px; line-height: 1.2; }
+  a:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; border-radius: 4px; }
+  img { display: block; max-width: 100%; }
+  h1, h2, h3, p { margin: 0; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  .num { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
 
-  /* Buttons: ink text on tangerine (5.0:1), only ever on the ink or cream ground */
-  .btn { display: inline-block; background: var(--tangerine); color: var(--ink); font-weight: 900; text-decoration: none; padding: 15px 28px; border-radius: 999px; transition: transform .15s ease; }
-  .btn:hover { transform: translateY(-2px); }
-  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
-  .light a:focus-visible { outline-color: var(--ink); }
+  /* one button style: navy on white; on the white band it flips to white on navy */
+  .btn { display: inline-block; background: var(--white); color: var(--navy); font-weight: 900; font-size: 18px; text-decoration: none; padding: 16px 28px; border-radius: 12px; transition: background-color .15s ease-out, transform .15s ease-out; }
+  .btn:hover { background: #E3EEFB; }
+  .btn:active { transform: translateY(1px); }
+  .priv { font-size: 14px; color: var(--soft); margin-top: 12px; max-width: 34em; }
 
-  /* Dark ground: ink with cream text, sky for second lines */
-  .dark { background: var(--ink); color: var(--cream); }
-  .dark .label { color: var(--sky); }
+  header { padding: 22px 0; }
+  header .wrap { display: flex; align-items: center; gap: 32px; }
+  header nav { display: flex; gap: 24px; font-weight: 700; font-size: 16px; margin-left: auto; }
+  header nav a { text-decoration: none; }
+  header nav a:hover { text-decoration: underline; }
+  header .btn { padding: 11px 18px; font-size: 16px; white-space: nowrap; }
 
-  /* Header */
-  header { padding: 18px 0; }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  header img { height: 44px; width: auto; display: block; }
-  header .btn { padding: 10px 20px; font-size: 15px; }
+  .hero { padding: 40px 0 96px; }
+  .hero .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: start; }
+  .hero h1 { font-weight: 900; font-size: 64px; line-height: 1.02; letter-spacing: -0.02em; margin-top: 56px; }
+  .hero h1 em { font-style: normal; color: var(--sky); }
+  .hero .lede { font-size: 21px; margin: 24px 0 30px; max-width: 30em; color: var(--soft); }
+  .hero .who { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: auto 1fr; gap: 6px 28px; font-size: 16px; color: var(--soft); }
+  .hero .who b { font-weight: 900; color: var(--white); }
 
-  /* Hero */
-  .hero { padding: 48px 0 80px; overflow: hidden; }
-  .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
-  .hero .wrap > * { min-width: 0; }
-  .hero h1 .key { color: var(--tangerine); }   /* tangerine on ink 5.0:1, large text only */
-  .hero p.lead { font-size: 20px; color: var(--sky); max-width: 33em; margin: 24px 0 32px; }
-  .hero .small { font-size: 15px; color: var(--sky); margin-top: 14px; }
-  .hero .small.priv { margin-top: 6px; font-size: 13px; opacity: .85; }
-  .priv { font-size: 13px; margin-top: 12px; opacity: .85; }
+  /* a phone showing the email open in a mail app, so it reads as an email */
+  .phone { width: 360px; justify-self: end; background: #0A0F18; border-radius: 48px; padding: 11px; box-shadow: 0 30px 60px #00000055; }
+  .scr { border-radius: 38px; overflow: hidden; background: #fff; color: #111; font-family: -apple-system, "Segoe UI", Arial, sans-serif; }
+  .ios { display: flex; justify-content: space-between; padding: 14px 26px 6px; font-size: 14px; font-weight: 700; }
+  .ios i { width: 84px; height: 24px; background: #0A0F18; border-radius: 14px; }
+  .mailbar { padding: 6px 18px 0; color: #0A7AFF; font-size: 15px; }
+  .mailhead { padding: 10px 18px 12px; border-bottom: 1px solid #E4E6EA; }
+  .mailhead .subj { font-size: 17px; font-weight: 700; line-height: 1.25; }
+  .from { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; }
+  .from .av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff; flex: none; }
+  .from b { display: block; font-size: 14px; }
+  .from span { color: #6B7280; }
+  .from time { margin-left: auto; color: #6B7280; align-self: start; }
+  .phone + .cap { grid-column: 2; justify-self: end; width: 360px; font-size: 14px; color: var(--soft); margin-top: -36px; }
 
-  /* Inbox illustration: the five automatic emails arriving */
-  .inbox { position: relative; padding-top: 120px; }
-  .plane { position: absolute; top: 0; right: 0; width: 260px; height: auto; }
-  .row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; background: var(--ink-raised); border-radius: 14px; padding: 12px 14px; margin-bottom: 9px; }
-  .row:last-child { margin-bottom: 0; }
-  .av { width: 40px; height: 40px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
-  .av img { width: 26px; height: 26px; display: block; }
-  .row b { display: block; font-size: 15px; font-weight: 700; color: var(--cream); }
-  .row span { display: block; font-size: 14px; color: var(--sky); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .row em { white-space: nowrap; font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: var(--sky); padding: 4px 10px 4px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
-  .row em::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }   /* green dot: shape only */
+  /* the three examples: each opened in a mail window, shown in full */
+  .work { background: var(--navy-deep); padding: 96px 0; }
+  .work h2 { font-weight: 900; font-size: 44px; line-height: 1.08; max-width: 16em; }
+  .work .intro { font-size: 19px; margin-top: 16px; max-width: 36em; color: var(--soft); }
+  .ex { display: grid; grid-template-columns: 460px 1fr; gap: 64px; margin-top: 80px; align-items: start; }
+  .ex.flip { grid-template-columns: 1fr 460px; }
+  .ex.flip .mail { order: 2; }
+  .mail { background: #fff; color: #111; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 50px #00000059; font-family: -apple-system, "Segoe UI", Arial, sans-serif; }
+  .mail .chrome { display: flex; gap: 7px; padding: 12px 14px; background: #F1F3F6; border-bottom: 1px solid #E4E6EA; }
+  .mail .chrome i { width: 11px; height: 11px; border-radius: 50%; background: #D3D7DE; }
+  .mail .mailhead { padding: 16px 20px 14px; }
+  .mail img { width: 100%; }
+  .notes { position: sticky; top: 40px; }
+  .notes .kind { font-weight: 900; color: var(--sky); font-size: 16px; }
+  .notes h3 { font-weight: 900; font-size: 34px; line-height: 1.1; margin: 6px 0 26px; }
+  .notes ul { list-style: none; padding: 0; margin: 0; }
+  .notes li { padding: 16px 0 16px 18px; border-top: 1px solid var(--rule); font-size: 17px; position: relative; color: var(--soft); }
+  .notes li:before { content: ""; position: absolute; left: 0; top: 26px; width: 7px; height: 7px; border-radius: 50%; background: var(--sky); }
+  .notes .made { font-size: 14px; color: var(--soft); margin-top: 18px; }
 
-  section { padding: 80px 0; }
-  .intro { max-width: 40em; }
-  .intro p { color: var(--ink-soft); }
+  .month { padding: 96px 0; }
+  .month .wrap { display: grid; grid-template-columns: 4fr 8fr; gap: 64px; }
+  .month h2 { font-weight: 900; font-size: 44px; line-height: 1.08; position: sticky; top: 32px; }
+  .month .side p { font-size: 18px; margin-top: 18px; color: var(--soft); }
+  .day { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 26px 0; border-top: 1px solid var(--rule); }
+  .day:last-child { border-bottom: 1px solid var(--rule); }
+  .day .when { font-family: "DM Serif Display", Georgia, serif; font-size: 26px; line-height: 1.1; color: var(--sky); }
+  .day h3 { font-weight: 900; font-size: 22px; }
+  .day p { margin-top: 6px; color: var(--soft); }
 
-  /* The five emails: cream cards on the sky ground */
-  .five { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 40px; }
-  .flow { background: var(--cream); border-radius: 18px; padding: 22px 18px 24px; }
-  .flow .n { width: 40px; height: 40px; border-radius: 50%; background: var(--tangerine); color: var(--ink); font-weight: 900; font-size: 16px; display: grid; place-items: center; margin-bottom: 14px; }
-  .flow h3 { margin-bottom: 10px; }
-  .flow .when { font-size: 13px; font-weight: 700; color: var(--ink); background: var(--sky); display: inline-block; padding: 4px 10px; border-radius: 10px; line-height: 1.35; margin-bottom: 12px; }
-  .flow p { font-size: 15px; color: var(--ink-soft); margin: 0; line-height: 1.5; }
-  .note { font-size: 16px; color: var(--ink-soft); margin-top: 28px; max-width: 46em; }
+  /* the price band is the one white section */
+  .deal { background: var(--white); color: var(--navy); padding: 96px 0; }
+  .deal .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; }
+  .deal h2 { font-weight: 900; font-size: 40px; line-height: 1.1; }
+  .price { margin-top: 28px; }
+  .price .num { font-size: 96px; line-height: 1; color: var(--navy); }
+  .price p { margin-top: 10px; font-size: 18px; }
+  .price small { display: block; margin-top: 18px; font-size: 15px; color: #34527F; }
+  .check h3 { font-weight: 900; font-size: 28px; }
+  .check ol { margin: 22px 0 32px; padding-left: 22px; }
+  .check li { margin-bottom: 14px; padding-left: 6px; }
+  .check li::marker { font-weight: 900; color: var(--navy); }
+  .deal .btn { background: var(--navy); color: var(--white); }
+  .deal .btn:hover { background: #1F4479; }
+  .deal .priv { color: #34527F; }
+  .deal a:focus-visible { outline-color: var(--navy); }
 
-  /* Example email section on the cream ground */
-  .cream { background: var(--cream); }
-  /* Example emails: three made-up shops, each in its own brand, never in Myrven's colours */
-  .mails { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 40px; align-items: start; }
-  .ex { margin: 0; min-width: 0; }
-  .ex figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 16px; font-size: 15px; color: var(--ink-soft); }
-  .ex figcaption b { color: var(--ink); }
-  .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: var(--cream); padding: 6px 12px; border-radius: 999px; }
-  .mail { border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 2px var(--ink), 8px 8px 0 var(--ink); margin: 0 8px 8px 0; font-size: 14px; line-height: 1.5; }
-  .mail .meta { padding: 12px 16px; font-size: 12px; color: #555B66; background: #FFFFFF; border-bottom: 1px solid #E3E5EA; }
-  .mail .meta b { color: #1E222A; }
-  .mail .fine { font-size: 11px; text-align: center; margin: 14px 0 0; opacity: .75; }
+  .bd { padding: 88px 0; }
+  .bd .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: end; }
+  .bd h2 { font-weight: 900; font-size: 40px; line-height: 1.1; }
+  .bd p { font-size: 19px; margin-top: 14px; max-width: 32em; color: var(--soft); }
+  .bd .go { font-weight: 900; font-size: 19px; color: var(--sky); }
 
-  /* Coldforge: supplements, reorder reminder. Charcoal, ice blue, condensed caps */
-  .cf { background: #14181F; color: #E9EEF5; }
-  .cf-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-bottom: 1px solid #262D38; }
-  .cf-logo { font-family: "Oswald", var(--font); font-weight: 700; font-size: 20px; letter-spacing: .18em; }
-  .cf-logo i { font-style: normal; color: #7FD6FF; }
-  .cf-head small { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8C96A6; }
-  .cf-hero { padding: 22px 18px 20px; }
-  .cf-kick { font-family: "Oswald", var(--font); font-weight: 700; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #7FD6FF; margin: 0 0 6px; }
-  .cf h4 { font-family: "Oswald", var(--font); font-weight: 700; font-size: 32px; line-height: 1.05; text-transform: uppercase; margin: 0 0 18px; color: #FFFFFF; }
-  .cf-bar { height: 12px; border-radius: 6px; background: #262D38; overflow: hidden; }
-  .cf-bar i { display: block; height: 100%; width: 90%; background: linear-gradient(90deg, #3A8FC0, #7FD6FF); border-radius: 6px; }
-  .cf-bar-l { display: flex; justify-content: space-between; font-size: 11px; color: #8C96A6; margin-top: 6px; }
-  .cf-card { margin: 0 18px; background: #1E242E; border-radius: 12px; padding: 16px; display: grid; grid-template-columns: 70px 1fr; gap: 14px; align-items: center; }
-  .cf-tub { width: 70px; height: 84px; position: relative; }
-  .cf-tub::before { content: ""; position: absolute; left: 4px; right: 4px; top: 0; height: 14px; border-radius: 4px; background: #7FD6FF; }
-  .cf-tub::after { content: "CREATINE"; position: absolute; left: 0; right: 0; top: 12px; bottom: 0; border-radius: 6px 6px 10px 10px; background: #0B0E13; border: 2px solid #3A4352; font-family: "Oswald", var(--font); font-weight: 700; font-size: 10px; letter-spacing: .08em; color: #7FD6FF; display: grid; place-items: center; }
-  .cf-card b { display: block; font-size: 15px; color: #FFFFFF; }
-  .cf-card span { display: block; font-size: 12px; color: #8C96A6; }
-  .cf-price { margin-top: 8px; font-size: 13px; color: #E9EEF5; }
-  .cf-price s { color: #8C96A6; }
-  .cf-price em { font-style: normal; color: #7FD6FF; font-weight: 700; }
-  .cf-foot { padding: 18px; }
-  .cf-btn { display: block; text-align: center; background: #7FD6FF; color: #0B0E13; font-family: "Oswald", var(--font); font-weight: 700; font-size: 16px; letter-spacing: .12em; text-transform: uppercase; padding: 13px; border-radius: 8px; }
-  .cf-perks { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; font-size: 11px; color: #8C96A6; }
+  footer { background: var(--navy-deep); padding: 48px 0 56px; font-size: 15px; color: var(--soft); }
+  footer .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; }
+  footer img { width: 120px; margin-bottom: 12px; }
+  footer p { margin-bottom: 10px; }
+  footer b { color: var(--white); }
 
-  /* Bramble & Biscuit: dog treats, welcome. Cream, terracotta, forest green, serif */
-  .bb { background: #FBF3E4; color: #2F3B30; }
-  .bb-head { text-align: center; padding: 18px 18px 14px; border-bottom: 2px dotted #E2CFAE; }
-  .bb-logo { font-family: "DM Serif Display", Georgia, serif; font-size: 24px; color: #2F4B3A; line-height: 1; }
-  .bb-logo i { font-style: italic; color: #C8553D; }
-  .bb-head small { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8A7456; margin-top: 6px; }
-  .bb-hero { background: #C8553D; color: #FFF6E9; text-align: center; padding: 58px 18px 24px; position: relative; overflow: hidden; }
-  .bb-hero::before, .bb-hero::after { content: ""; position: absolute; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 50% 62%, rgba(255,246,233,.22) 0 9px, transparent 10px), radial-gradient(circle at 26% 30%, rgba(255,246,233,.22) 0 5px, transparent 6px), radial-gradient(circle at 50% 18%, rgba(255,246,233,.22) 0 5px, transparent 6px), radial-gradient(circle at 74% 30%, rgba(255,246,233,.22) 0 5px, transparent 6px); }
-  .bb-hero::before { left: calc(50% - 52px); top: 8px; transform: rotate(-18deg); }
-  .bb-hero::after { left: calc(50% + 6px); top: 4px; transform: rotate(16deg); }   /* two paw prints in a row above the headline, clear of all text */
-  .bb h4 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.05; margin: 0 0 8px; }
-  .bb-hero p { margin: 0; font-size: 14px; }
-  .bb-code { margin: 18px 18px 0; border: 2px dashed #2F4B3A; border-radius: 12px; padding: 12px; text-align: center; background: #FFFFFF; }
-  .bb-code small { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8A7456; }
-  .bb-code b { display: block; font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 24px; letter-spacing: .06em; color: #2F4B3A; }
-  .bb-code span { font-size: 12px; color: #5C5040; }
-  .bb-body { padding: 18px; }
-  .bb-body h5 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 18px; margin: 0 0 10px; color: #2F4B3A; }
-  .bb-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .bb-tile { background: #FFFFFF; border-radius: 10px; padding: 10px 6px; text-align: center; font-size: 11px; line-height: 1.3; color: #2F3B30; }
-  .bb-tile i { display: block; width: 40px; height: 40px; margin: 0 auto 6px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 4px rgba(0,0,0,.08); }
-  .bb-tile b { display: block; font-size: 12px; }
-  .bb-btn { display: block; text-align: center; background: #2F4B3A; color: #FBF3E4; font-weight: 700; padding: 13px; border-radius: 999px; margin-top: 16px; }
-
-  /* Crunchwick: chickpea crisps, basket reminder. Yellow, hot pink, deep purple, rounded */
-
-  /* Coldforge as a real phone email (fuel gauge idea); scoped under .cfp */
-
-/* phone: rounded body, status bar, mail app header */
-.cfp .phone { background: #000; border-radius: 46px; padding: 12px; box-shadow: 0 0 0 2px #2b2b2b, 0 30px 60px rgba(18,48,92,.35); }
-.cfp .scr { background: #fff; border-radius: 36px; overflow: hidden; }
-.cfp .status { display: flex; justify-content: space-between; align-items: center; padding: 14px 26px 6px; font: 700 14px -apple-system, "SF Pro Text", Nunito, sans-serif; color: #000; }
-.cfp .status .island { width: 96px; height: 26px; background: #000; border-radius: 20px; }
-.cfp .status .ic { display: flex; gap: 5px; align-items: center; }
-.cfp .status .ic i { display: inline-block; background: #000; border-radius: 2px; }
-.cfp .app { display: flex; justify-content: space-between; padding: 6px 16px 8px; color: #0A84FF; font: 400 16px -apple-system, Nunito, sans-serif; }
-.cfp .app b { font-weight: 400; }
-.cfp .hdr { padding: 6px 16px 12px; border-bottom: 1px solid #E5E5EA; font-family: -apple-system, Nunito, sans-serif; }
-.cfp .hdr .subj { font-size: 19px; font-weight: 700; color: #000; line-height: 1.25; margin: 0 0 10px; }
-.cfp .hdr .from { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; }
-.cfp .hdr .av { width: 40px; height: 40px; border-radius: 50%; background: #14181E; color: #7FD6FF; display: grid; place-items: center; font: 700 14px Oswald; letter-spacing: .05em; }
-.cfp .hdr .nm { font-size: 15px; font-weight: 700; color: #000; }
-.cfp .hdr .to { font-size: 13px; color: #8E8E93; }
-.cfp .hdr .tm { font-size: 13px; color: #8E8E93; align-self: start; }
-
-/* ---- the email itself (Coldforge brand) ---- */
-.cfp .em { background: #0F1319; color: #E9EEF5; font-size: 14px; line-height: 1.5; }
-.cfp .o { font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; }
-.cfp .brand { text-align: center; padding: 20px 16px 12px; }
-.cfp .brand .logo { font: 700 22px Oswald; letter-spacing: .24em; }
-.cfp .brand .logo i { font-style: normal; color: #7FD6FF; }
-.cfp .nav { display: flex; justify-content: center; gap: 22px; padding: 0 0 14px; border-bottom: 1px solid #222A35; font: 700 11px Oswald; letter-spacing: .18em; color: #8C96A6; }
-.cfp .btn { display: block; margin: 18px 20px 0; text-align: center; background: #7FD6FF; color: #0B0E13; font: 700 16px Oswald; letter-spacing: .16em; text-transform: uppercase; padding: 15px; border-radius: 8px; }
-.cfp .copy { padding: 0 22px; color: #C9D2DE; font-size: 14px; }
-
-/* shared lower half */
-.cfp .prod { margin: 26px 16px 0; border-radius: 14px; background: radial-gradient(90% 70% at 50% 25%, #26313F, #141920 70%); padding: 18px 16px 16px; text-align: center; }
-.cfp .prod img { width: 76%; display: block; margin: 0 auto 6px; }
-.cfp .prod .nm { font: 700 18px Oswald; letter-spacing: .08em; text-transform: uppercase; }
-.cfp .prod .sz { color: #8C96A6; font-size: 12px; margin-bottom: 12px; }
-.cfp .opt { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: center; text-align: left; border: 1px solid #2A3341; border-radius: 10px; padding: 11px 12px; margin-top: 8px; background: rgba(0,0,0,.2); }
-.cfp .opt .r { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #8C96A6; }
-.cfp .opt.pick { border: 2px solid #7FD6FF; }
-.cfp .opt.pick .r { border-color: #7FD6FF; background: #7FD6FF; box-shadow: inset 0 0 0 3px #141920; }
-.cfp .opt b { display: block; font-size: 13px; }
-.cfp .opt small { color: #8C96A6; font-size: 11px; }
-.cfp .opt .p { font: 700 18px Oswald; text-align: right; line-height: 1.05; }
-.cfp .opt .p s { display: block; font-size: 11px; color: #8C96A6; }
-.cfp .perks { display: flex; justify-content: center; gap: 14px; font-size: 11px; color: #8C96A6; margin-top: 10px; }
-.cfp .perks span::before { content: "\2713  "; color: #7FD6FF; }
-.cfp .add { margin: 22px 16px 0; padding: 14px; border-radius: 12px; background: #161B22; display: grid; grid-template-columns: 70px 1fr auto; gap: 12px; align-items: center; }
-.cfp .add img { width: 70px; }
-.cfp .add b { display: block; font-size: 13px; } .add small { color: #8C96A6; font-size: 11px; }
-.cfp .add .plus { font: 700 12px Oswald; letter-spacing: .1em; color: #7FD6FF; border: 1px solid #7FD6FF; border-radius: 6px; padding: 7px 10px; }
-.cfp .foot { margin-top: 26px; padding: 20px 22px 26px; border-top: 1px solid #222A35; text-align: center; font-size: 11px; color: #6E7887; line-height: 1.6; }
-.cfp .foot .soc { display: flex; justify-content: center; gap: 10px; margin-bottom: 12px; }
-.cfp .foot .soc i { width: 28px; height: 28px; border-radius: 50%; background: #1C232D; display: grid; place-items: center; font: 700 10px Oswald; color: #C9D2DE; font-style: normal; }
-.cfp .foot u { color: #C9D2DE; }
-
-/* A gauge */
-.cfp .ga { padding: 22px 20px 0; background: radial-gradient(80% 60% at 50% 80%, rgba(255,138,91,.14), transparent 70%); text-align: center; }
-.cfp .warn { display: inline-flex; gap: 6px; font: 700 11px Oswald; letter-spacing: .16em; color: #FF8A5B; border: 1px solid #FF8A5B; border-radius: 4px; padding: 4px 9px; }
-.cfp .ga h1 { font: 700 38px/1 Oswald; text-transform: uppercase; margin: 12px 0 8px; color: #fff; }
-.cfp .ga h1 span { color: #FF8A5B; }
-/* B scrape */
-.cfp .sc { position: relative; text-align: center; background: radial-gradient(70% 55% at 50% 40%, #243041, #0F1319 75%); padding: 14px 0 0; }
-.cfp .sc img { width: 92%; display: block; margin: 0 auto -10px; }
-.cfp .sfx { position: absolute; top: 22px; left: 0; right: 0; font: 700 34px Oswald; letter-spacing: .34em; color: #7FD6FF; transform: rotate(-8deg); text-shadow: 0 4px 18px rgba(127,214,255,.5); }
-.cfp .sc h1 { font: 700 40px/1 Oswald; text-transform: uppercase; margin: 6px 0 8px; color: #fff; }
-/* C ticket */
-.cfp .bp { padding: 22px 20px 0; }
-.cfp .bp .k { font: 700 12px Oswald; text-transform: uppercase; letter-spacing: .24em; color: #7FD6FF; margin: 0; }
-.cfp .bp h1 { font: 700 34px/1.02 Oswald; text-transform: uppercase; margin: 6px 0 8px; color: #fff; }
-.cfp .tk { margin: 18px 16px 0; border-radius: 14px; background: #EEF2F7; color: #0F1319; display: grid; grid-template-columns: 1fr 96px; position: relative; overflow: hidden; }
-.cfp .tk .l { padding: 14px 14px 12px; border-right: 2px dashed #A7B2C1; }
-.cfp .tk .r { background: #7FD6FF; text-align: center; padding: 10px 6px; display: flex; flex-direction: column; justify-content: space-between; }
-.cfp .tk .r img { width: 82px; margin: 0 auto; }
-.cfp .tk small { display: block; font: 700 9px Oswald; letter-spacing: .14em; color: #5A6575; text-transform: uppercase; }
-.cfp .tk b { font: 700 15px/1.1 Oswald; text-transform: uppercase; display: block; margin-bottom: 8px; }
-.cfp .tk .big { font-size: 20px; }
-.cfp .tk .row { display: flex; justify-content: space-between; gap: 8px; }
-.cfp .tk::before, .cfp .tk::after { content: ""; position: absolute; right: 88px; width: 18px; height: 18px; border-radius: 50%; background: #0F1319; }
-.cfp .tk::before { top: -9px; } .tk::after { bottom: -9px; }
-.cfp .bars { height: 28px; margin-top: 4px; background: repeating-linear-gradient(90deg, #0F1319 0 2px, transparent 2px 4px, #0F1319 4px 5px, transparent 5px 7px, #0F1319 7px 10px, transparent 10px 12px); }
-/* D chat */
-.cfp .ch { padding: 18px 16px 4px; background: linear-gradient(#0B0E13, #0F1319); }
-.cfp .who { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
-.cfp .who .ava { width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(#2A3442, #161B22); display: grid; place-items: center; overflow: hidden; }
-.cfp .who .ava img { width: 40px; }
-.cfp .who b { display: block; font-size: 15px; } .who small { color: #2FBF71; font-size: 11px; }
-.cfp .bub { max-width: 84%; padding: 10px 13px; border-radius: 18px 18px 18px 5px; background: #1F2731; margin: 0 0 6px; font-size: 14px; line-height: 1.4; }
-.cfp .bub.me { margin-left: auto; background: #7FD6FF; color: #0B0E13; border-radius: 18px 18px 5px 18px; font-weight: 700; }
-.cfp .read { text-align: right; font-size: 10px; color: #6E7887; margin: -2px 0 8px; }
-.cfp .typing { display: inline-flex; gap: 4px; padding: 11px 13px; background: #1F2731; border-radius: 18px; }
-.cfp .typing i { width: 6px; height: 6px; border-radius: 50%; background: #8C96A6; }
-.cfp .quick { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 16px 0; justify-content: center; }
-.cfp .quick span { border: 1px solid #7FD6FF; color: #7FD6FF; border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 700; }
-
-.cfp .phone { border-radius: 40px; padding: 10px; }
-.cfp .scr { border-radius: 31px; }
-.cfp .chrome { flex: none; }
-.cfp .hdr .subj { font-size: 17px; }
-.cfp .ga h1 { font-size: 34px; }
-.cfp .scrollhint { text-align: center; font-size: 12px; color: #34527F; margin: 10px 0 0; font-weight: 700; }
-
-  /* Bramble & Biscuit as a real phone email (membership card idea); scoped under .bbp */
-
-/* phone: rounded body, status bar, mail app header */
-.bbp .phone { background: #000; border-radius: 46px; padding: 12px; box-shadow: 0 0 0 2px #2b2b2b, 0 30px 60px rgba(18,48,92,.35); }
-.bbp .scr { background: #fff; border-radius: 36px; overflow: hidden; }
-.bbp .status { display: flex; justify-content: space-between; align-items: center; padding: 14px 26px 6px; font: 700 14px -apple-system, "SF Pro Text", Nunito, sans-serif; color: #000; }
-.bbp .status .island { width: 96px; height: 26px; background: #000; border-radius: 20px; }
-.bbp .status .ic { display: flex; gap: 5px; align-items: center; }
-.bbp .status .ic i { display: inline-block; background: #000; border-radius: 2px; }
-.bbp .app { display: flex; justify-content: space-between; padding: 6px 16px 8px; color: #0A84FF; font: 400 16px -apple-system, Nunito, sans-serif; }
-.bbp .app b { font-weight: 400; }
-.bbp .hdr { padding: 6px 16px 12px; border-bottom: 1px solid #E5E5EA; font-family: -apple-system, Nunito, sans-serif; }
-.bbp .hdr .subj { font-size: 19px; font-weight: 700; color: #000; line-height: 1.25; margin: 0 0 10px; }
-.bbp .hdr .from { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; }
-.bbp .hdr .av { width: 40px; height: 40px; border-radius: 50%; background: #14181E; color: #7FD6FF; display: grid; place-items: center; font: 700 14px Oswald; letter-spacing: .05em; }
-.bbp .hdr .nm { font-size: 15px; font-weight: 700; color: #000; }
-.bbp .hdr .to { font-size: 13px; color: #8E8E93; }
-.bbp .hdr .tm { font-size: 13px; color: #8E8E93; align-self: start; }
-
-
-.bbp .hdr .av { background: #2F4B3A; color: #FBF3E4; font: 400 16px "DM Serif Display", serif; }
-/* ---- Bramble & Biscuit email ---- */
-.bbp .em { background: #FBF3E4; color: #2F3B30; font-size: 14px; line-height: 1.5; }
-.bbp .sf { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
-.bbp .brand { text-align: center; padding: 20px 16px 10px; }
-.bbp .brand .logo { font: 400 26px "DM Serif Display", serif; color: #2F4B3A; }
-.bbp .brand .logo i { font-style: italic; color: #C8553D; }
-.bbp .brand small { display: block; font-size: 10px; letter-spacing: .18em; color: #8A7456; margin-top: 4px; font-weight: 700; }
-.bbp .nav { display: flex; justify-content: center; gap: 22px; padding: 6px 0 14px; border-bottom: 2px dotted #E2CFAE; font-size: 12px; font-weight: 700; color: #2F4B3A; }
-.bbp .btn { display: block; margin: 18px 22px 0; text-align: center; background: #2F4B3A; color: #FBF3E4; font-weight: 900; font-size: 15px; padding: 15px; border-radius: 999px; }
-.bbp .copy { padding: 0 22px; color: #4A4436; }
-.bbp .code { margin: 20px 18px 0; border: 2px dashed #2F4B3A; border-radius: 14px; padding: 14px; text-align: center; background: #fff; }
-.bbp .code small { display: block; font-size: 10px; letter-spacing: .16em; color: #8A7456; font-weight: 700; }
-.bbp .code b { display: block; font: 400 26px "DM Serif Display", serif; letter-spacing: .08em; color: #2F4B3A; }
-.bbp .code span { font-size: 12px; color: #5C5040; }
-.bbp .feat { margin: 22px 18px 0; background: #F3E6CC; border-radius: 16px; padding: 16px; text-align: center; }
-.bbp .feat img { width: 88%; display: block; margin: 0 auto 8px; }
-.bbp .feat.photo { padding: 0 0 16px; overflow: hidden; }
-.bbp .feat.photo img { width: 100%; margin: 0 0 12px; border-radius: 16px 16px 0 0; }
-.bbp .feat.photo h3, .bbp .feat.photo p { padding: 0 16px; }
-.bbp .feat h3 { font: 400 22px "DM Serif Display", serif; color: #2F4B3A; margin: 0; }
-.bbp .feat p { margin: 4px 0 0; font-size: 12px; color: #6B5E48; }
-.bbp .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 18px 0; text-align: center; font-size: 11px; color: #5C5040; }
-.bbp .why b { display: block; font: 400 16px "DM Serif Display", serif; color: #C8553D; }
-.bbp .foot { margin-top: 24px; padding: 20px 22px 26px; background: #2F4B3A; color: #CFD8CC; text-align: center; font-size: 11px; line-height: 1.6; }
-.bbp .foot .soc { display: flex; justify-content: center; gap: 10px; margin-bottom: 12px; }
-.bbp .foot .soc i { width: 28px; height: 28px; border-radius: 50%; background: #3D5C49; display: grid; place-items: center; font-size: 10px; font-weight: 900; color: #FBF3E4; font-style: normal; }
-.bbp .foot u { color: #FBF3E4; }
-
-/* A: pack membership card */
-.bbp .mc { margin: 20px 18px 0; border-radius: 18px; background: linear-gradient(135deg, #2F4B3A, #3F6650); color: #FBF3E4; padding: 18px; position: relative; overflow: hidden; box-shadow: 0 10px 24px rgba(47,75,58,.3); }
-.bbp .mc::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: rgba(232,176,75,.18); }
-.bbp .mc small { display: block; font-size: 10px; letter-spacing: .16em; opacity: .75; font-weight: 700; }
-.bbp .mc .nm { font: 400 34px/1 "DM Serif Display", serif; margin: 4px 0 12px; }
-.bbp .mc .row { display: flex; gap: 22px; }
-.bbp .mc .row b { display: block; font-size: 14px; }
-.bbp .mc .chip { position: absolute; right: 18px; bottom: 16px; width: 64px; height: 64px; border-radius: 50%; background: #E8B04B; display: grid; place-items: center; color: #2F4B3A; font: 400 13px/1.1 "DM Serif Display", serif; text-align: center; transform: rotate(-10deg); }
-.bbp .hero-t { padding: 22px 22px 0; text-align: center; }
-.bbp .hero-t h1 { font: 400 34px/1.05 "DM Serif Display", serif; color: #2F4B3A; margin: 6px 0 8px; }
-.bbp .hero-t h1 i { color: #C8553D; }
-.bbp .kick { font-size: 11px; letter-spacing: .18em; font-weight: 900; color: #C8553D; }
-/* B: letter from the shop dog */
-.bbp .lt { margin: 20px 18px 0; background: #fff; border-radius: 6px; padding: 20px 18px 18px; box-shadow: 0 8px 22px rgba(90,70,40,.15); position: relative; border-left: 4px solid #E8B04B; }
-.bbp .lt p { margin: 0 0 12px; font: 400 16px/1.45 "DM Serif Display", serif; color: #3C3528; }
-.bbp .lt .sig { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
-.bbp .lt .sig svg { width: 46px; height: 46px; }
-.bbp .lt .sig b { font: 400 20px "DM Serif Display", serif; color: #C8553D; }
-.bbp .lt .stamp { position: absolute; right: -10px; top: -26px; width: 62px; height: 62px; font-size: 8px !important; border-radius: 50%; border: 3px solid #C8553D; color: #C8553D; display: grid; place-items: center; font-size: 9px; font-weight: 900; letter-spacing: .1em; text-align: center; transform: rotate(14deg); background: #FBF3E4; }
-/* C: bakery chalkboard */
-.bbp .cb { margin: 20px 18px 0; background: #233127; border: 10px solid #8A6A45; border-radius: 10px; padding: 18px 16px; color: #F4EEDF; box-shadow: inset 0 0 40px rgba(0,0,0,.45), 0 8px 18px rgba(0,0,0,.2); text-align: center; }
-.bbp .cb h2 { font: 400 26px "DM Serif Display", serif; margin: 0 0 2px; }
-.bbp .cb .sub { font-size: 11px; letter-spacing: .16em; opacity: .7; }
-.bbp .cb ul { list-style: none; padding: 0; margin: 14px 0 6px; text-align: left; }
-.bbp .cb li { display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(244,238,223,.25); padding: 7px 0; font-size: 14px; }
-.bbp .cb li b { font: 400 17px "DM Serif Display", serif; }
-.bbp .cb .special { margin-top: 12px; border: 2px solid #E8B04B; border-radius: 8px; padding: 10px; color: #E8B04B; }
-.bbp .cb .special b { font: 400 22px "DM Serif Display", serif; letter-spacing: .06em; display: block; color: #fff; }
-/* D: scratch card */
-.bbp .sc { margin: 20px 18px 0; border-radius: 18px; background: #C8553D; padding: 18px; text-align: center; color: #FFF6E9; }
-.bbp .sc h2 { font: 400 24px "DM Serif Display", serif; margin: 0 0 12px; }
-.bbp .scr2 { position: relative; height: 104px; border-radius: 12px; overflow: hidden; background: #FFF6E9; display: grid; place-items: center; }
-.bbp .scr2 .won { color: #2F4B3A; }
-.bbp .scr2 .won b { display: block; font: 400 34px/1 "DM Serif Display", serif; }
-.bbp .scr2 .won span { font-size: 12px; font-weight: 700; }
-.bbp .scr2 .foil { position: absolute; inset: 0; background: repeating-linear-gradient(115deg, #D9B44A 0 6px, #E8C96A 6px 12px); -webkit-mask-image: radial-gradient(ellipse 58% 56% at 50% 52%, transparent 72%, #000 74%); mask-image: radial-gradient(ellipse 58% 56% at 50% 52%, transparent 72%, #000 74%); }
-.bbp .scr2 .flake { position: absolute; width: 10px; height: 6px; background: #E0BE5A; border-radius: 2px; }
-.bbp .sc .hint { font-size: 12px; margin-top: 10px; }
-
-.bbp .phone { border-radius: 40px; padding: 10px; }
-.bbp .scr { border-radius: 31px; }
-.bbp .hdr .subj { font-size: 17px; }
-.bbp .hero-t h1 { font-size: 30px; }
-.bbp .mc .row { display: flex; gap: 22px; background: none; padding: 0; margin: 0; border-radius: 0; grid-template-columns: none; }
-.bbp .mc .chip { top: 16px; bottom: auto; right: 16px; width: 58px; height: 58px; }
-.bbp .mc .nm { margin-right: 70px; }
-
-  /* Crunchwick as a real phone email (unpaid receipt idea); scoped under .cwp */
-.cwp .phone { background: #000; border-radius: 46px; padding: 12px; box-shadow: 0 0 0 2px #2b2b2b, 0 30px 60px rgba(18,48,92,.35); }
-.cwp .scr { background: #fff; border-radius: 36px; overflow: hidden; }
-.cwp .status { display: flex; justify-content: space-between; align-items: center; padding: 14px 26px 6px; font: 700 14px -apple-system, "SF Pro Text", Nunito, sans-serif; color: #000; }
-.cwp .status .island { width: 96px; height: 26px; background: #000; border-radius: 20px; }
-.cwp .status .ic { display: flex; gap: 5px; align-items: center; }
-.cwp .status .ic i { display: inline-block; background: #000; border-radius: 2px; }
-.cwp .app { display: flex; justify-content: space-between; padding: 6px 16px 8px; color: #0A84FF; font: 400 16px -apple-system, Nunito, sans-serif; }
-.cwp .app b { font-weight: 400; }
-.cwp .hdr { padding: 6px 16px 12px; border-bottom: 1px solid #E5E5EA; font-family: -apple-system, Nunito, sans-serif; }
-.cwp .hdr .subj { font-size: 19px; font-weight: 700; color: #000; line-height: 1.25; margin: 0 0 10px; }
-.cwp .hdr .from { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; }
-.cwp .hdr .av { width: 40px; height: 40px; border-radius: 50%; background: #14181E; color: #7FD6FF; display: grid; place-items: center; font: 700 14px Oswald; letter-spacing: .05em; }
-.cwp .hdr .nm { font-size: 15px; font-weight: 700; color: #000; }
-.cwp .hdr .to { font-size: 13px; color: #8E8E93; }
-.cwp .hdr .tm { font-size: 13px; color: #8E8E93; align-self: start; }
-.cwp .hdr .av { background: #FFD23F; color: #2B1A4A; font: 900 13px "Nunito", sans-serif; }
-.cwp .em { background: #FFF8DF; color: #2B1A4A; font-size: 14px; line-height: 1.5; font-family: "Nunito", sans-serif; }
-.cwp .brand { background: #FFD23F; text-align: center; padding: 18px 16px 12px; }
-.cwp .brand .logo { font: 900 30px/1 "Nunito", sans-serif; color: #2B1A4A; letter-spacing: -.02em; }
-.cwp .brand small { display: block; font-size: 10px; letter-spacing: .18em; font-weight: 900; margin-top: 4px; color: #2B1A4A; opacity: .75; }
-.cwp .hero-t { padding: 22px 22px 0; text-align: center; }
-.cwp .kick { font-size: 11px; letter-spacing: .18em; font-weight: 900; color: #FF4F8B; }
-.cwp .hero-t h1 { font: 900 31px/1.05 "Nunito", sans-serif; margin: 6px 0 8px; letter-spacing: -.01em; }
-.cwp .hero-t h1 i { font-style: normal; color: #FF4F8B; }
-.cwp .hero-t p { margin: 0; color: #4B3D66; }
-.cwp .btn { display: block; margin: 18px 22px 0; text-align: center; background: #2B1A4A; color: #FFD23F; font-weight: 900; font-size: 16px; padding: 15px; border-radius: 14px; box-shadow: 0 5px 0 #FF4F8B; }
-.cwp .bk { margin: 22px 18px 0; background: #fff; border-radius: 18px; padding: 14px 16px; box-shadow: 0 6px 18px rgba(43,26,74,.1); }
-.cwp .bk h3 { margin: 0 0 6px; font: 900 15px "Nunito", sans-serif; }
-.cwp .it { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid #F1E9CF; }
-.cwp .it img { width: 42px; height: 60px; object-fit: contain; }
-.cwp .it div { flex: 1; font-size: 13px; }
-.cwp .it div b { display: block; font-size: 14px; }
-.cwp .it span { font-weight: 900; }
-.cwp .tot { display: flex; justify-content: space-between; border-top: 2px solid #2B1A4A; padding-top: 8px; margin-top: 4px; font-weight: 900; }
-.cwp .fd { margin: 14px 18px 0; background: #2B1A4A; color: #FFF8DF; border-radius: 16px; padding: 14px 16px; }
-.cwp .fd b { color: #FFD23F; }
-.cwp .fd .bar { height: 12px; border-radius: 99px; background: #4A3770; margin: 10px 0 6px; overflow: hidden; }
-.cwp .fd .bar i { display: block; height: 100%; width: 66.6%; background: repeating-linear-gradient(135deg, #FFD23F 0 8px, #FFC21A 8px 16px); border-radius: 99px; }
-.cwp .fd small { font-size: 11px; opacity: .8; }
-.cwp .foot { margin-top: 24px; padding: 20px 22px 26px; background: #2B1A4A; color: #CFC6E0; text-align: center; font-size: 11px; line-height: 1.6; }
-.cwp .foot .soc { display: flex; justify-content: center; gap: 10px; margin-bottom: 12px; }
-.cwp .foot .soc i { width: 28px; height: 28px; border-radius: 50%; background: #FFD23F; display: grid; place-items: center; font-size: 10px; font-weight: 900; color: #2B1A4A; font-style: normal; }
-.cwp .foot u { color: #FFF8DF; }
-.cwp .mp { margin: 20px 18px 0; background: #FFFDF5; border: 3px solid #2B1A4A; padding: 16px 14px 14px; text-align: center; position: relative; transform: rotate(-1.2deg); box-shadow: 6px 8px 0 rgba(43,26,74,.15); }
-.cwp .mp::before, .cwp .mp::after { content: ""; position: absolute; top: -10px; width: 54px; height: 20px; background: rgba(255,210,63,.85); }
-.cwp .mp::before { left: 18px; transform: rotate(-8deg); }
-.cwp .mp::after { right: 18px; transform: rotate(7deg); }
-.cwp .mp h2 { font: 900 44px/1 "Nunito", sans-serif; letter-spacing: .06em; margin: 4px 0 2px; color: #FF4F8B; }
-.cwp .mp .sub { font-weight: 900; font-size: 13px; letter-spacing: .08em; }
-.cwp .mp img { width: 100%; display: block; margin: 12px 0 10px; border: 2px solid #2B1A4A; }
-.cwp .mp p { margin: 0 0 6px; font-size: 13px; }
-.cwp .mp .rw { margin-top: 8px; background: #2B1A4A; color: #FFD23F; font-weight: 900; padding: 8px; font-size: 14px; letter-spacing: .04em; }
-.cwp .vm { margin: 20px 18px 0; background: #FF4F8B; border-radius: 18px 18px 10px 10px; padding: 14px; box-shadow: inset -8px 0 0 rgba(0,0,0,.08), 0 10px 22px rgba(255,79,139,.3); }
-.cwp .vm .top { background: #2B1A4A; color: #FFD23F; text-align: center; font-weight: 900; letter-spacing: .14em; font-size: 12px; padding: 6px; border-radius: 8px; }
-.cwp .vm .win { margin-top: 10px; background: linear-gradient(160deg, #DFF4FA, #BFE6F2); border-radius: 8px; padding: 8px 8px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; border: 4px solid #2B1A4A; }
-.cwp .vm .sl { text-align: center; }
-.cwp .vm .sl img { width: 100%; height: 74px; object-fit: contain; display: block; }
-.cwp .vm .sl i { display: block; height: 5px; border-radius: 3px; background: #9AA7B0; margin: 2px 0 4px; }
-.cwp .vm .sl b { display: block; font-size: 10px; background: #2B1A4A; color: #fff; border-radius: 4px; margin-bottom: 8px; }
-.cwp .vm .pad { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
-.cwp .vm .scrn { flex: 1; background: #12301F; color: #7CFFA8; font: 700 13px "Courier New", monospace; padding: 8px 10px; border-radius: 6px; letter-spacing: .04em; }
-.cwp .vm .go { width: 54px; height: 54px; border-radius: 50%; background: #FFD23F; border: 4px solid #2B1A4A; display: grid; place-items: center; font-weight: 900; font-size: 11px; color: #2B1A4A; }
-.cwp .vm .tray { margin-top: 10px; height: 26px; background: #2B1A4A; border-radius: 6px; color: #FFD23F; font-size: 10px; letter-spacing: .2em; font-weight: 900; display: grid; place-items: center; }
-.cwp .rc { margin: 20px 30px 0; background: #fff; padding: 18px 16px 22px; font: 400 13px/1.55 "Courier New", monospace; color: #2B1A4A; position: relative; box-shadow: 0 8px 20px rgba(43,26,74,.12);
-  -webkit-mask: radial-gradient(circle 6px at 6px 100%, transparent 98%, #000) -6px 0/12px 100% repeat-x; mask: radial-gradient(circle 6px at 6px 100%, transparent 98%, #000) -6px 0/12px 100% repeat-x; }
-.cwp .rc .c { text-align: center; }
-.cwp .rc .h { font: 900 22px "Nunito", sans-serif; }
-.cwp .rc .ln { display: flex; justify-content: space-between; }
-.cwp .rc hr { border: 0; border-top: 2px dashed #2B1A4A; margin: 8px 0; }
-.cwp .rc .st { display: table; margin: 14px auto 0; border: 4px solid #FF4F8B; color: #FF4F8B; font: 900 22px "Nunito", sans-serif; padding: 2px 10px; letter-spacing: .1em; transform: rotate(-14deg); border-radius: 6px; opacity: .9; background: rgba(255,255,255,.7); }
-.cwp .ph { margin: 20px 18px 0; border-radius: 18px; overflow: hidden; background: #FFD23F; }
-.cwp .ph img { width: 100%; display: block; }
-.cwp .ph .cap { padding: 12px 16px 14px; font-weight: 900; font-size: 15px; text-align: center; }
-.cwp .big { margin: 16px 18px 0; background: #2B1A4A; color: #FFF8DF; border-radius: 18px; padding: 16px; text-align: center; }
-.cwp .big .n { font: 900 46px/1 "Nunito", sans-serif; color: #FFD23F; }
-.cwp .big .bar { height: 16px; border-radius: 99px; background: #4A3770; margin: 12px 0 8px; overflow: hidden; }
-.cwp .big .bar i { display: block; height: 100%; width: 66.6%; background: repeating-linear-gradient(135deg, #FFD23F 0 8px, #FFC21A 8px 16px); }
-.cwp .big .ends { display: flex; justify-content: space-between; font-size: 11px; opacity: .8; }
-.cwp .add { display: flex; gap: 10px; margin: 12px 18px 0; }
-.cwp .add div { flex: 1; background: #fff; border-radius: 14px; padding: 8px; text-align: center; font-size: 12px; box-shadow: 0 4px 12px rgba(43,26,74,.08); }
-.cwp .add img { height: 70px; display: block; margin: 0 auto 4px; }
-.cwp .add b { display: block; }
-.cwp .add span { display: inline-block; margin-top: 4px; background: #FF4F8B; color: #fff; font-weight: 900; padding: 2px 10px; border-radius: 99px; }
-.cwp .phone { border-radius: 40px; padding: 10px; }
-.cwp .scr { border-radius: 31px; }
-.cwp .hdr .subj { font-size: 17px; }
-.cwp .hero-t h1 { font-size: 29px; }
-.cwp .btn { transition: none; transform: none; font-family: "Nunito", sans-serif; line-height: 1.3; }
-.cwp .btn:hover { transform: none; }
-
-
-  /* How it works: numbered steps on the sky ground */
-  .steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
-  .steps li { border-top: 3px solid var(--ink); padding-top: 18px; counter-increment: s; }
-  .steps li::before { content: counter(s); width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--cream); font-weight: 900; font-size: 20px; display: grid; place-items: center; margin-bottom: 14px; }
-  .steps h3 { margin-bottom: 8px; }
-  .steps p { font-size: 15px; color: var(--ink-soft); margin: 0; }
-
-  /* Closing call to action */
-  .close { text-align: center; position: relative; overflow: hidden; }
-  .close h2 { color: var(--cream); max-width: 16em; margin: 0 auto; }
-  .close p { color: var(--sky); max-width: 34em; margin: 18px auto 32px; }
-  .close .plane { position: static; width: 200px; display: block; margin: 0 auto 20px; }
-
-  /* Footer on the cream ground */
-  footer { padding: 48px 0 56px; font-size: 15px; color: var(--ink-soft); background: var(--cream); }
-  footer .wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; }
-  footer h3 { font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
-  footer p { margin: 0 0 10px; }
-  footer a { color: var(--ink); font-weight: 700; }
-
-  @media (max-width: 960px) {
-    .five { grid-template-columns: repeat(2, 1fr); }
-    .five .flow:last-child { grid-column: 1 / -1; }
-    .steps { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     body { font-size: 17px; }
-    header img { height: 36px; }
-    .hero { padding: 36px 0 56px; }
-    .hero .wrap, footer .wrap { grid-template-columns: 1fr; gap: 40px; }
-    .inbox { padding-top: 96px; }
-    .plane { width: 200px; }
-    section { padding: 60px 0; }
-    .five, .steps { grid-template-columns: 1fr; }
-    .five .flow:last-child { grid-column: auto; }
-    /* On phones the three emails stack one under another, so all three are visible without swiping */
-    .mails { grid-template-columns: 1fr; gap: 40px; margin-top: 32px; }
+    header nav { display: none; }
+    header .btn { margin-left: auto; }
+    .hero .wrap, .ex, .ex.flip, .month .wrap, .deal .wrap, .bd .wrap, footer .wrap { grid-template-columns: 1fr; gap: 36px; }
+    .hero h1 { font-size: 44px; margin-top: 8px; }
+    .hero .lede { font-size: 19px; }
+    .phone { justify-self: center; width: 310px; }
+    .phone + .cap { grid-column: 1; justify-self: center; width: 310px; margin-top: -20px; }
+    .ex.flip .mail { order: 0; }
+    .notes { position: static; }
+    .work h2, .month h2 { font-size: 34px; }
+    .month h2 { position: static; }
+    .day { grid-template-columns: 1fr; gap: 6px; }
+    .price .num { font-size: 72px; }
   }
-  @media (max-width: 400px) {
-    header .btn { padding: 9px 14px; font-size: 14px; }
-    .row { grid-template-columns: 36px minmax(0, 1fr); }
-    .av { width: 36px; height: 36px; font-size: 14px; }
-    .row em { grid-column: 2; justify-self: start; }
-    .row span { white-space: normal; }   /* let subject lines wrap on narrow phones instead of cutting off */
-  }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
 
-<header class="dark">
+<header>
   <div class="wrap">
-    <a href="/" aria-label="Myrven home"><img src="myrven-lockup-cream.svg" alt="Myrven" width="124" height="44"></a>
-    <a class="btn" href="https://tally.so/r/jeyKxa">Book a free check</a>
+    <a href="/" aria-label="Myrven home"><img src="myrven-lockup-white.svg" alt="Myrven" width="132"></a>
+    <nav><a href="#examples">Example emails</a><a href="#month">The five emails</a><a href="#price">Price</a></nav>
+    <a class="btn" href="https://tally.so/r/jeyKxa">Talk to us</a>
   </div>
 </header>
 
-<main>
-  <div class="hero dark">
-    <div class="wrap">
-      <div>
-        <p class="label">Myrven</p>
-        <h1>Email retention systems for <span class="key">ecommerce shops</span></h1>
-        <p class="lead">Most shops only email their customers when there's a sale on. We set up the emails that go out on their own when someone signs up, leaves a basket, buys from you or goes quiet. Each one brings a customer back to your shop.</p>
-        <a class="btn" href="https://tally.so/r/jeyKxa">Book a free email check</a>
-        <p class="small">One of our team will call you to ask a few questions about your shop.</p>
-        <p class="small priv">We only use your details to call you about your shop. We never share or sell them.</p>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Bring back the customers who only bought <em>once.</em></h1>
+      <p class="lede">We build the five automatic emails a small online shop needs, write them in your shop's voice, and look after them every month. You keep running the shop.</p>
+      <a class="btn" href="https://tally.so/r/jeyKxa">Talk to us about your shop</a>
+      <p class="priv">We only use your details to call you about your shop. We never share or sell them.</p>
+      <div class="who">
+        <b>For</b><span>UK shops selling things people buy again: supplements, snacks, pet food, skincare, coffee.</span>
+        <b>Built in</b><span>Klaviyo, connected to your Shopify store.</span>
       </div>
-      <div class="inbox" aria-hidden="true">
-        <!-- Paper plane motif from the videos: blue and sky with a soft trail -->
-        <svg class="plane" viewBox="0 0 260 110" width="260" height="110">
-          <path d="M6 96 C 60 100, 110 92, 150 64" fill="none" stroke="#CFEAFF" stroke-opacity=".35" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
-          <g transform="translate(150 14)">
-            <path d="M0 52 L104 0 L58 76 Z" fill="#3E78C9"/>
-            <path d="M0 52 L104 0 L40 58 Z" fill="#CFEAFF"/>
-            <path d="M40 58 L104 0 L46 84 Z" fill="#2C5FA8"/>
-          </g>
-        </svg>
-        <div class="row"><div class="av"><img src="myrven-mark-cream.svg" alt="" width="26" height="26"></div><div><b>Welcome</b><span>Sends the moment someone signs up</span></div><em>Running</em></div>
-        <div class="row"><div class="av"><img src="myrven-mark-cream.svg" alt="" width="26" height="26"></div><div><b>Browse reminder</b><span>After someone looks and leaves</span></div><em>Running</em></div>
-        <div class="row"><div class="av"><img src="myrven-mark-cream.svg" alt="" width="26" height="26"></div><div><b>Basket reminder</b><span>A few hours after a basket is left</span></div><em>Running</em></div>
-        <div class="row"><div class="av"><img src="myrven-mark-cream.svg" alt="" width="26" height="26"></div><div><b>Thank-you and reorder</b><span>After an order and at reorder time</span></div><em>Running</em></div>
-        <div class="row"><div class="av"><img src="myrven-mark-cream.svg" alt="" width="26" height="26"></div><div><b>Win-back</b><span>When a customer goes quiet</span></div><em>Running</em></div>
+    </div>
+    <div class="phone"><div class="scr"><div class="ios"><span>9:41</span><i></i><span>5G</span></div><p class="mailbar">&lsaquo; Inbox</p><div class="mailhead"><p class="subj">We printed your receipt already</p><div class="from"><span class="av" style="background:#23163F">cw</span><div><b>Crunchwick</b><span>To: Sam</span></div><time>20:15</time></div></div><img src="img/email-crunchwick.jpg" alt="An example basket reminder email from a made-up crisp brand, showing a printed receipt stamped unpaid"></div></div>
+    <p class="cap">Example email. Crunchwick is a made-up shop.</p>
+  </div>
+</section>
+
+<section class="work" id="examples">
+  <div class="wrap">
+    <h2>Three made-up shops, one email each, built the way we'd build yours.</h2>
+    <p class="intro">The shops and product pictures are invented. For your shop we use your real photos and your own wording. The notes say why each part is there.</p>
+
+    <div class="ex">
+      <div class="mail"><div class="chrome"><i></i><i></i><i></i></div><div class="mailhead"><p class="subj">Two scoops left. Roughly.</p><div class="from"><span class="av" style="background:#121417">CF</span><div><b>Coldforge</b><span>To: Jay</span></div><time>09:12</time></div></div><img src="img/email-coldforge.jpg" alt="Example reorder email from Coldforge, a made-up supplement brand, headed Two scoops left. Roughly, with a photo of an open pouch" ></div>
+      <div class="notes">
+        <p class="kind">Supplements, reorder reminder</p>
+        <h3>Coldforge admits it's guessing.</h3>
+        <ul>
+          <li>"Roughly" is the honest part. The email can't see inside the pouch, so it says when the pouch arrived and does the maths in the open.</li>
+          <li>Two choices laid out like a price list, with the saving on the subscribe option.</li>
+          <li>One button. The shaker sits under it as a small extra, so it never competes with the reorder.</li>
+          <li>Everything you need to read is live text, so it still works when pictures are blocked.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ex flip">
+      <div class="mail"><div class="chrome"><i></i><i></i><i></i></div><div class="mailhead"><p class="subj">Juno is officially part of the pack</p><div class="from"><span class="av" style="background:#2E4A35">B&amp;B</span><div><b>Bramble &amp; Biscuit</b><span>To: Maya</span></div><time>18:40</time></div></div><img src="img/email-bramble.jpg" alt="Example welcome email from Bramble and Biscuit, a made-up dog treat bakery, with a member tag for a dog called Juno" ></div>
+      <div class="notes">
+        <p class="kind">Pet treats, welcome email</p>
+        <h3>Bramble &amp; Biscuit welcomes the dog, not the owner.</h3>
+        <ul>
+          <li>Sign-up asks for the dog's name, so the welcome can be about Juno. That one question makes the whole email feel personal.</li>
+          <li>The discount code is in live text with a real end date, so people can copy it and know when it runs out.</li>
+          <li>One product to start with, the bakery's most popular first bake, instead of the whole shop.</li>
+          <li>The reasons to trust the bakery go in one plain sentence, not a row of badges.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="mail"><div class="chrome"><i></i><i></i><i></i></div><div class="mailhead"><p class="subj">We printed your receipt already</p><div class="from"><span class="av" style="background:#23163F">cw</span><div><b>Crunchwick</b><span>To: Sam</span></div><time>20:15</time></div></div><img src="img/email-crunchwick.jpg" alt="Example basket reminder email from Crunchwick, a made-up crisp brand, with a receipt stamped unpaid" ></div>
+      <div class="notes">
+        <p class="kind">Snacks, basket reminder</p>
+        <h3>Crunchwick turns a left basket into a joke on a receipt.</h3>
+        <ul>
+          <li>A loud brand gets a loud email. The receipt shows exactly what's in the basket, so there's nothing to remember.</li>
+          <li>The free-delivery line gives a reason to add two more bags instead of a discount.</li>
+          <li>The products sit under the joke as real pictures, with prices that match the receipt.</li>
+        </ul>
+        <p class="made">All three are examples. The product pictures are computer-generated.</p>
       </div>
     </div>
   </div>
+</section>
 
-  <section class="light" id="what">
-    <div class="wrap">
-      <div class="intro">
-        <p class="label">What we build</p>
-        <h2>Five emails that send themselves</h2>
-        <p>A retention system is the set of automatic emails behind your shop. A customer's own action sets each one off, it goes to that one person at that moment, and it runs every day of the year without anyone pressing send.</p>
-      </div>
-      <div class="five">
-        <div class="flow"><div class="n">1</div><h3>Welcome</h3><div class="when">When someone signs up</div><p>Introduces your shop while they're still on it, and gives them a reason to place a first order.</p></div>
-        <div class="flow"><div class="n">2</div><h3>Browse reminder</h3><div class="when">When someone looks and leaves</div><p>Goes to a shopper who viewed a product and left without adding it, with that product in it.</p></div>
-        <div class="flow"><div class="n">3</div><h3>Basket reminder</h3><div class="when">When a basket is left</div><p>Reminds a shopper what's in the basket they didn't check out, within hours of them leaving.</p></div>
-        <div class="flow"><div class="n">4</div><h3>Thank-you and reorder</h3><div class="when">After an order</div><p>Thanks them, helps them get the most from what they bought, and arrives again around when it's about to run out.</p></div>
-        <div class="flow"><div class="n">5</div><h3>Win-back</h3><div class="when">When a customer goes quiet</div><p>Reaches customers who haven't bought in months, before they forget your shop exists.</p></div>
-      </div>
-      <p class="note">These sit alongside the emails you already send for launches and sales. The one-off emails go to everyone at a time that suits you; these go to one person at the time that suits them.</p>
+<section class="month" id="month">
+  <div class="wrap">
+    <div class="side">
+      <h2>One shopper's first months with a shop that has all five.</h2>
+      <p>Each email goes to one person at the moment it fits. They sit alongside the sale emails you already send.</p>
     </div>
-  </section>
-
-  <section class="cream light" id="example">
-    <div class="wrap">
-      <div class="intro">
-        <p class="label">What they look like</p>
-        <h2>Three example shops, one email each</h2>
-        <p>These shops are made up. Each one gets an email from a different part of the system, written in the shop's own voice and designed around its own products, the way we build them for clients.</p>
-        <p>The product pictures in these examples are computer-generated. For your shop we use your real product photos and your own wording.</p>
-      </div>
-      <div class="mails">
-
-        <figure class="ex">
-          <figcaption><span class="tag">Example brand</span><span><b>Supplements:</b> reorder reminder</span></figcaption>
-          <div class="cfp"><div class="phone"><div class="scr">
-<div class="chrome"><div class="status"><span>9:41</span><span class="island"></span><span class="ic"><i style="width:17px;height:10px"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div>
-<div class="app"><b>&#8249; Inbox</b><span>&#8963; &#8964;</span></div>
-<div class="hdr"><p class="subj">Running low on creatine?</p>
-<div class="from"><span class="av">CF</span><div><div class="nm">Coldforge</div><div class="to">To: Jay</div></div><span class="tm">09:12</span></div></div>
-</div><div class="em">
-<div class="brand"><span class="logo">COLD<i>FORGE</i></span></div>
-<div class="nav"><span>SHOP</span><span>STACKS</span><span>ACCOUNT</span></div>
-<div class="ga"><span class="warn">&#9888; FUEL CHECK</span>
-<h1>Close to <span>empty?</span></h1>
-<p class="copy" style="padding:0">Your 30-scoop tub went out on 21 November. At a scoop a day, it's about due a refill.</p>
-<svg viewBox="0 0 280 150" style="width:100%;display:block;margin-top:4px" aria-hidden="true">
- <defs><linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#FF8A5B"/><stop offset=".25" stop-color="#FFC15B"/><stop offset=".5" stop-color="#7FD6FF"/><stop offset="1" stop-color="#7FD6FF"/></linearGradient>
- <radialGradient id="hub"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9AA6B6"/></radialGradient></defs>
- <path d="M40 135 A100 100 0 0 1 240 135" fill="none" stroke="#1C232D" stroke-width="22" stroke-linecap="round"/>
- <path d="M40 135 A100 100 0 0 1 240 135" fill="none" stroke="url(#arc)" stroke-width="10" stroke-linecap="round"/>
- <g font-family="Oswald" font-weight="700" fill="#8C96A6" font-size="15"><text x="30" y="150">E</text><text x="134" y="24">½</text><text x="244" y="150">F</text></g>
- <line x1="140" y1="135" x2="60" y2="108" stroke="#FF8A5B" stroke-width="5" stroke-linecap="round"/>
- <circle cx="140" cy="135" r="13" fill="url(#hub)"/><circle cx="140" cy="135" r="5" fill="#0F1319"/>
- <text x="140" y="112" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="11" letter-spacing="2" fill="#7FD6FF">CREATINE</text>
-</svg></div>
-<span class="btn">Fill up: reorder now</span>
-<div class="prod"><img src="img/cf-tub.png" alt="">
-<div class="nm">Creatine Monohydrate</div><div class="sz">150 g, unflavoured, 30 scoops</div>
-<div class="opt pick"><span class="r"></span><div><b>Subscribe and save 15%</b><small>Every 30 days. Skip or cancel any time.</small></div><div class="p">£11.90<s>£14.00</s></div></div>
-<div class="opt"><span class="r"></span><div><b>Just this tub</b><small>One order, nothing after.</small></div><div class="p">£14.00</div></div>
-</div>
-<span class="btn">Reorder now</span>
-<div class="perks"><span>Free UK delivery</span><span>Ships today before 2pm</span></div>
-<div class="add"><img src="img/cf-shaker.png" alt=""><div><b>Add a shaker</b><small>600 ml, leak-proof lid. £8.00</small></div><span class="plus">+ ADD</span></div>
-<div class="foot"><div class="soc"><i>IG</i><i>TT</i><i>YT</i></div>
-Questions? Reply to this email and a real person answers.<br>
-Coldforge is an example brand made by Myrven.<br>
-You're getting this because you ordered from Coldforge.<br><u>Manage emails</u> &nbsp; <u>Unsubscribe</u></div>
-</div></div></div></div>
-        </figure>
-
-        <figure class="ex">
-          <figcaption><span class="tag">Example brand</span><span><b>Pet treats:</b> welcome email</span></figcaption>
-          <div class="bbp"><div class="phone"><div class="scr">
-<div class="status"><span>9:41</span><span class="island"></span><span class="ic"><i style="width:17px;height:10px"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div>
-<div class="app"><b>&#8249; Inbox</b><span>&#8963; &#8964;</span></div>
-<div class="hdr"><p class="subj">Juno is officially part of the pack</p>
-<div class="from"><span class="av">B&amp;B</span><div><div class="nm">Bramble &amp; Biscuit</div><div class="to">To: Maya</div></div><span class="tm">18:40</span></div></div>
-<div class="em">
-<div class="brand"><span class="logo">Bramble <i>&amp;</i> Biscuit</span><small>DOG TREATS, BAKED IN DEVON</small></div>
-<div class="nav"><span>Treats</span><span>Boxes</span><span>Our bakery</span></div>
-<div class="hero-t"><span class="kick">MEMBERSHIP CONFIRMED</span><h1>Juno is officially <i>part of the pack</i></h1>
-<p class="copy" style="padding:0">Here's her card. It comes with 15% off her first box.</p></div>
-<div class="mc"><small style="margin-right:70px">PACK MEMBER</small><div class="nm">Juno</div>
-<div class="row"><div><small>MEMBER NO.</small><b>0417</b></div><div><small>JOINED</small><b>18 Dec 2026</b></div></div>
-<span class="chip">15%<br>off</span></div><div class="code"><small>JUNO'S WELCOME CODE</small><b>WELCOMEJUNO</b><span>15% off your first box, until 31 December</span></div>
-<div class="feat photo"><img src="img/bb-jar.jpg" alt=""><h3>Peanut &amp; Oat Bites</h3><p>Our most popular first bake. 200 g, about 60 treats. £6.00</p></div>
-<div class="why"><div><b>Small batch</b>Baked every week</div><div><b>Short list</b>Every ingredient named</div><div><b>Free box</b>On orders over £25</div></div>
-<span class="btn">Build Juno's first box</span>
-<div class="foot"><div class="soc"><i>IG</i><i>TT</i><i>FB</i></div>
-Questions about Juno's treats? Reply and a real person answers.<br>
-Bramble &amp; Biscuit is an example brand made by Myrven.<br>
-You're getting this because you signed up at brambleandbiscuit.example.<br><u>Manage emails</u> &nbsp; <u>Unsubscribe</u></div>
-</div></div></div></div>
-        </figure>
-
-        <figure class="ex">
-          <figcaption><span class="tag">Example brand</span><span><b>Snacks:</b> basket reminder</span></figcaption>
-          <div class="cwp"><div class="phone"><div class="scr">
-<div class="status"><span>9:41</span><span class="island"></span><span class="ic"><i style="width:17px;height:10px"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div>
-<div class="app"><b>&#8249; Inbox</b><span>&#8963; &#8964;</span></div>
-<div class="hdr"><p class="subj">We printed your receipt already</p>
-<div class="from"><span class="av">cw</span><div><div class="nm">Crunchwick</div><div class="to">To: Sam</div></div><span class="tm">20:15</span></div></div>
-<div class="em">
-<div class="brand"><span class="logo">crunchwick</span><small>ROASTED CHICKPEA CRISPS</small></div>
-<div class="hero-t"><span class="kick">ALMOST THERE</span><h1>We printed <i>the receipt</i> already</h1>
-<p>All that's missing is you pressing pay.</p></div>
-<div class="rc"><div class="c h">crunchwick</div><div class="c">ORDER FOR SAM<br>18/12/2026 20:15</div><hr>
-<div class="ln"><span>2 x SEA SALT &amp; VIN</span><span>5.00</span></div>
-<div class="ln"><span>1 x SMOKY PAPRIKA</span><span>2.50</span></div>
-<div class="ln"><span>1 x SWEET CHILLI</span><span>2.50</span></div><hr>
-<div class="ln"><b>TOTAL</b><b>£10.00</b></div>
-<div class="ln"><span>CRUNCH LEVEL</span><span>LOUD</span></div><hr>
-<div class="c">THANK YOU, SAM<br>(NEARLY)</div><span class="st">UNPAID</span></div>
-<div class="bk"><h3>Your basket</h3>
-<div class="it"><img src="img/cw-seasalt.png" alt=""><div><b>Sea Salt &amp; Vinegar</b>22 g bag x 2</div><span>£5.00</span></div>
-<div class="it"><img src="img/cw-paprika.png" alt=""><div><b>Smoky Paprika</b>22 g bag x 1</div><span>£2.50</span></div>
-<div class="it"><img src="img/cw-chilli.png" alt=""><div><b>Sweet Chilli</b>22 g bag x 1</div><span>£2.50</span></div>
-<div class="tot"><span>Total</span><span>£10.00</span></div></div><div class="fd">You're <b>£5 away</b> from free delivery.<div class="bar"><i></i></div><small>Two more bags and it ships free.</small></div><span class="btn">Back to my basket</span><div class="foot"><div class="soc"><i>IG</i><i>TT</i><i>FB</i></div>
-Question about your order? Reply and a real person answers.<br>
-Crunchwick is an example brand made by Myrven.<br>
-You're getting this because you started a basket at crunchwick.example.<br><u>Manage emails</u> &nbsp; <u>Unsubscribe</u></div>
-</div></div></div></div>
-        </figure>
-
-      </div>
+    <div>
+      <div class="day"><p class="when">Day 0</p><div><h3>Welcome</h3><p>Sam signs up for the discount. The welcome arrives straight away with the code, the shop's story and one product to start with.</p></div></div>
+      <div class="day"><p class="when">Day 2</p><div><h3>Browse reminder</h3><p>Sam looks at the smoky paprika twice and leaves. A short note shows it again a few hours later.</p></div></div>
+      <div class="day"><p class="when">Day 3</p><div><h3>Basket reminder</h3><p>Sam adds four bags and doesn't pay. The basket comes back to Sam that evening, exactly as it was left.</p></div></div>
+      <div class="day"><p class="when">Day 4 to 30</p><div><h3>Thank-you and reorder</h3><p>Sam buys. A thank-you follows, then a reminder timed to when the bags are likely to run out.</p></div></div>
+      <div class="day"><p class="when">Month 3</p><div><h3>Win-back</h3><p>Sam goes quiet. Before Sam forgets the shop exists, an email gives a reason to come back.</p></div></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="light" id="how">
-    <div class="wrap">
-      <div class="intro">
-        <p class="label">How it works</p>
-        <h2>From a phone call to emails that run on their own</h2>
-      </div>
-      <ol class="steps">
-        <li><h3>Book a free email check</h3><p>Fill in the short form. One of our team calls you to ask a few questions about your shop.</p></li>
-        <li><h3>A thirty-minute call</h3><p>If it's a fit, we book a video call and show you what we'd build for your shop and what it costs.</p></li>
-        <li><h3>We build the emails</h3><p>We write, design and set up the emails in your email platform, then email you every one to look over. Nothing goes live until you approve it.</p></li>
-        <li><h3>We look after them</h3><p>Every month we check how they're doing, update them for new products and the seasons, and send you a short report.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="close dark">
-    <div class="wrap">
-      <svg class="plane" viewBox="0 0 260 110" width="200" height="85" aria-hidden="true">
-        <path d="M6 96 C 60 100, 110 92, 150 64" fill="none" stroke="#CFEAFF" stroke-opacity=".35" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
-        <g transform="translate(150 14)"><path d="M0 52 L104 0 L58 76 Z" fill="#3E78C9"/><path d="M0 52 L104 0 L40 58 Z" fill="#CFEAFF"/><path d="M40 58 L104 0 L46 84 Z" fill="#2C5FA8"/></g>
-      </svg>
-      <h2>Find out which emails your shop is missing</h2>
-      <p>Book a free email check and one of our team will call you. We'll tell you which email we'd build first for your shop.</p>
-      <a class="btn" href="https://tally.so/r/jeyKxa">Book a free email check</a>
-      <p class="priv">We only use your details to call you about your shop. We never share or sell them.</p>
-    </div>
-  </section>
-</main>
-
-<footer class="light">
+<section class="deal" id="price">
   <div class="wrap">
     <div>
-      <img src="myrven-lockup-ink.svg" alt="Myrven" width="113" height="40" style="display:block;margin-bottom:14px">
-      <p>Email retention systems for ecommerce shops.</p>
-      <p><a href="mailto:hello@myrven.co.uk">hello@myrven.co.uk</a></p>
-      <p><a href="https://www.youtube.com/@trymyrven">Our videos on YouTube</a></p>
+      <h2>What it costs</h2>
+      <div class="price">
+        <p class="num">£250</p>
+        <p>to build all five emails. Only for our first 3 shops.</p>
+        <small>After that we look after them for a monthly fee, which we agree with you on the call before anything starts. Nothing goes live until you've seen every email and said yes.</small>
+      </div>
     </div>
-    <div id="privacy">
-      <h3>Privacy</h3>
-      <p>This website sets no cookies, uses no tracking or analytics, and collects no personal information.</p>
+    <div class="check">
+      <h3>What happens when you get in touch</h3>
+      <ol>
+        <li>Fill in the short form. It takes about a minute.</li>
+        <li>One of our team calls you to ask a few questions about your shop.</li>
+        <li>If it's a fit, we book a thirty-minute video call and show you which email we'd build first and what it costs.</li>
+      </ol>
+      <a class="btn" href="https://tally.so/r/jeyKxa">Talk to us about your shop</a>
+      <p class="priv">We only use your details to call you about your shop. We never share or sell them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bd">
+  <div class="wrap">
+    <div>
+      <h2>We take real shops' emails apart in public.</h2>
+      <p>Short videos where we rebuild a real welcome or basket email and show what we'd change. Watch a few before you book, so you know how we think.</p>
+    </div>
+    <p><a class="go" href="https://www.youtube.com/@trymyrven">Watch on YouTube</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="myrven-lockup-white.svg" alt="Myrven">
+      <p>Automatic emails for small online shops.</p>
+      <p><a href="mailto:hello@myrven.co.uk">hello@myrven.co.uk</a></p>
+      <p>&copy; 2026 Myrven</p>
+    </div>
+    <div>
+      <p><b>Privacy.</b> This website sets no cookies, uses no tracking or analytics, and collects no personal information.</p>
       <p>The sign-up form is run by Tally on its own website. What we collect through it, why, and how long we keep it are set out in the privacy notice on the form itself.</p>
       <p>Questions about your data: <a href="mailto:hello@myrven.co.uk">hello@myrven.co.uk</a>.</p>
-      <p>&copy; 2026 Myrven</p>
     </div>
   </div>
 </footer>
