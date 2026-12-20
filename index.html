@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Myrven | The emails that bring shoppers back to your shop</title>
-<meta name="description" content="Myrven builds and looks after the five automatic emails a small online shop needs: welcome, browse reminder, basket reminder, thank-you and reorder, and win-back. Written in your shop's voice, built in Klaviyo.">
+<title>Myrven | Bring back the customers who only bought once</title>
+<meta name="description" content="Myrven sets up and looks after the five automatic emails a small online shop needs: welcome, browse reminder, basket reminder, thank-you and reorder, and win-back. Written in your shop's voice, built in Klaviyo, connected to Shopify.">
 <!-- Locks the page down: own files only, no scripts at all, no form posts from this page -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -13,10 +13,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="myrven-icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="myrven-icon-192.png">
 <link rel="apple-touch-icon" href="myrven-icon-180.png">
-<meta property="og:title" content="Myrven | The emails that bring shoppers back to your shop">
+<meta property="og:title" content="Myrven | Bring back the customers who only bought once">
 <meta property="og:description" content="Five automatic emails for small online shops, written in your voice and looked after every month.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://myrven.co.uk/">
+<meta property="og:image" content="https://myrven.co.uk/img/reuben-office.jpg">
 <style>
   /* Brand faces, self-hosted: Nunito for the voice, DM Serif Display for numbers and prices */
   @font-face { font-family: "Nunito"; src: url("fonts/nunito-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -25,7 +26,7 @@
   @font-face { font-family: "DM Serif Display"; src: url("fonts/dm-serif-display-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
   :root {
-    /* Navy and white only, with sky blue for small highlights (Zach, 18 Dec 2026: no orange) */
+    /* Navy and white, with sky blue for small highlights (same brand as the 18 Dec page) */
     --navy: #12305C; --navy-deep: #0C2346; --navy-raised: #1A3D70;
     --sky: #8EC8FF; --white: #FFFFFF; --soft: #C9D8EE; --rule: #FFFFFF26;
   }
@@ -33,8 +34,8 @@
   body { margin: 0; background: var(--navy); color: var(--white); font-family: "Nunito", system-ui, sans-serif; font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-underline-offset: 3px; }
   a:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; border-radius: 4px; }
-  img { display: block; max-width: 100%; }
-  h1, h2, h3, p { margin: 0; }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3, p, ol, ul { margin: 0; }
   .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
   .num { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
 
@@ -51,58 +52,55 @@
   header nav a:hover { text-decoration: underline; }
   header .btn { padding: 11px 18px; font-size: 16px; white-space: nowrap; }
 
-  .hero { padding: 40px 0 96px; }
+  /* hero: the promise on the left, Reuben in his office (the inside of a phone) on the right */
+  .hero { padding: 32px 0 104px; }
   .hero .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: start; }
-  .hero h1 { font-weight: 900; font-size: 64px; line-height: 1.02; letter-spacing: -0.02em; margin-top: 56px; }
+  .hero h1 { font-weight: 900; font-size: 64px; line-height: 1.02; letter-spacing: -0.02em; margin-top: 64px; }
   .hero h1 em { font-style: normal; color: var(--sky); }
   .hero .lede { font-size: 21px; margin: 24px 0 30px; max-width: 30em; color: var(--soft); }
   .hero .who { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: auto 1fr; gap: 6px 28px; font-size: 16px; color: var(--soft); }
   .hero .who b { font-weight: 900; color: var(--white); }
+  .office { justify-self: end; width: 360px; }
+  .office .frame { background: #0A0F18; border-radius: 48px; padding: 11px; box-shadow: 0 30px 60px #00000055; }
+  .office img { border-radius: 38px; }
+  .office p { font-size: 14px; color: var(--soft); margin-top: 14px; }
 
-  /* a phone showing the email open in a mail app, so it reads as an email */
-  .phone { width: 360px; justify-self: end; background: #0A0F18; border-radius: 48px; padding: 11px; box-shadow: 0 30px 60px #00000055; }
-  .scr { border-radius: 38px; overflow: hidden; background: #fff; color: #111; font-family: -apple-system, "Segoe UI", Arial, sans-serif; }
-  .ios { display: flex; justify-content: space-between; padding: 14px 26px 6px; font-size: 14px; font-weight: 700; }
-  .ios i { width: 84px; height: 24px; background: #0A0F18; border-radius: 14px; }
-  .mailbar { padding: 6px 18px 0; color: #0A7AFF; font-size: 15px; }
-  .mailhead { padding: 10px 18px 12px; border-bottom: 1px solid #E4E6EA; }
-  .mailhead .subj { font-size: 17px; font-weight: 700; line-height: 1.25; }
-  .from { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; }
-  .from .av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff; flex: none; }
-  .from b { display: block; font-size: 14px; }
-  .from span { color: #6B7280; }
-  .from time { margin-left: auto; color: #6B7280; align-self: start; }
-  .phone + .cap { grid-column: 2; justify-self: end; width: 360px; font-size: 14px; color: var(--soft); margin-top: -36px; }
+  /* why it matters: one plain paragraph and one sourced figure */
+  .why { background: var(--navy-deep); padding: 88px 0 96px; }
+  .why .wrap { display: grid; grid-template-columns: 6fr 5fr; gap: 72px; align-items: end; }
+  .why h2 { font-weight: 900; font-size: 44px; line-height: 1.08; max-width: 13em; }
+  .why .body p { font-size: 19px; margin-top: 18px; color: var(--soft); max-width: 31em; }
+  .fact { border-left: 3px solid var(--sky); padding-left: 26px; }
+  .fact .num { font-size: 88px; line-height: 1; color: var(--white); }
+  .fact p { font-size: 19px; margin-top: 12px; }
+  .fact small { display: block; margin-top: 14px; font-size: 14px; color: var(--soft); }
+  .fact small a { color: var(--soft); }
 
-  /* the three examples: each opened in a mail window, shown in full */
-  .work { background: var(--navy-deep); padding: 96px 0; }
-  .work h2 { font-weight: 900; font-size: 44px; line-height: 1.08; max-width: 16em; }
-  .work .intro { font-size: 19px; margin-top: 16px; max-width: 36em; color: var(--soft); }
-  .ex { display: grid; grid-template-columns: 460px 1fr; gap: 64px; margin-top: 80px; align-items: start; }
-  .ex.flip { grid-template-columns: 1fr 460px; }
-  .ex.flip .mail { order: 2; }
-  .mail { background: #fff; color: #111; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 50px #00000059; font-family: -apple-system, "Segoe UI", Arial, sans-serif; }
-  .mail .chrome { display: flex; gap: 7px; padding: 12px 14px; background: #F1F3F6; border-bottom: 1px solid #E4E6EA; }
-  .mail .chrome i { width: 11px; height: 11px; border-radius: 50%; background: #D3D7DE; }
-  .mail .mailhead { padding: 16px 20px 14px; }
-  .mail img { width: 100%; }
-  .notes { position: sticky; top: 40px; }
-  .notes .kind { font-weight: 900; color: var(--sky); font-size: 16px; }
-  .notes h3 { font-weight: 900; font-size: 34px; line-height: 1.1; margin: 6px 0 26px; }
-  .notes ul { list-style: none; padding: 0; margin: 0; }
-  .notes li { padding: 16px 0 16px 18px; border-top: 1px solid var(--rule); font-size: 17px; position: relative; color: var(--soft); }
-  .notes li:before { content: ""; position: absolute; left: 0; top: 26px; width: 7px; height: 7px; border-radius: 50%; background: var(--sky); }
-  .notes .made { font-size: 14px; color: var(--soft); margin-top: 18px; }
+  /* the five emails, each with what it gets back for the shop */
+  .five { padding: 104px 0 88px; }
+  .five .wrap { display: grid; grid-template-columns: 4fr 8fr; gap: 64px; }
+  .five h2 { font-weight: 900; font-size: 44px; line-height: 1.08; position: sticky; top: 32px; }
+  .five .side p { font-size: 18px; margin-top: 18px; color: var(--soft); }
+  .row { display: grid; grid-template-columns: 200px 1fr; gap: 28px; padding: 26px 0; border-top: 1px solid var(--rule); }
+  .row:last-child { border-bottom: 1px solid var(--rule); }
+  .row .when { font-family: "DM Serif Display", Georgia, serif; font-size: 22px; line-height: 1.2; color: var(--sky); }
+  .row h3 { font-weight: 900; font-size: 22px; }
+  .row p { margin-top: 6px; color: var(--soft); }
 
-  .month { padding: 96px 0; }
-  .month .wrap { display: grid; grid-template-columns: 4fr 8fr; gap: 64px; }
-  .month h2 { font-weight: 900; font-size: 44px; line-height: 1.08; position: sticky; top: 32px; }
-  .month .side p { font-size: 18px; margin-top: 18px; color: var(--soft); }
-  .day { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 26px 0; border-top: 1px solid var(--rule); }
-  .day:last-child { border-bottom: 1px solid var(--rule); }
-  .day .when { font-family: "DM Serif Display", Georgia, serif; font-size: 26px; line-height: 1.1; color: var(--sky); }
-  .day h3 { font-weight: 900; font-size: 22px; }
-  .day p { margin-top: 6px; color: var(--soft); }
+  /* how it works: before anything goes live, then every month */
+  .how { background: var(--navy-deep); padding: 96px 0; }
+  .how h2 { font-weight: 900; font-size: 44px; line-height: 1.08; max-width: 15em; }
+  .how .cols { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; margin-top: 52px; align-items: start; }
+  .how h3 { font-weight: 900; font-size: 20px; color: var(--sky); margin-bottom: 8px; }
+  .steps { list-style: none; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid var(--rule); color: var(--soft); }
+  .steps li::before { content: counter(s); font-family: "DM Serif Display", Georgia, serif; font-size: 26px; line-height: 1.1; color: var(--white); }
+  .steps li b { color: var(--white); font-weight: 900; }
+  .after { background: var(--navy-raised); border-radius: 18px; padding: 30px 30px 32px; }
+  .after p { color: var(--soft); margin-top: 12px; }
+  .after p:first-of-type { margin-top: 0; }
+  .yours { margin-top: 28px; padding: 0 4px; }
+  .yours p { color: var(--soft); margin-top: 8px; }
 
   /* the price band is the one white section */
   .deal { background: var(--white); color: var(--navy); padding: 96px 0; }
@@ -112,20 +110,12 @@
   .price .num { font-size: 96px; line-height: 1; color: var(--navy); }
   .price p { margin-top: 10px; font-size: 18px; }
   .price small { display: block; margin-top: 18px; font-size: 15px; color: #34527F; }
-  .check h3 { font-weight: 900; font-size: 28px; }
-  .check ol { margin: 22px 0 32px; padding-left: 22px; }
-  .check li { margin-bottom: 14px; padding-left: 6px; }
-  .check li::marker { font-weight: 900; color: var(--navy); }
+  .go h3 { font-weight: 900; font-size: 32px; line-height: 1.15; }
+  .go p { margin: 16px 0 28px; font-size: 18px; color: #34527F; max-width: 30em; }
   .deal .btn { background: var(--navy); color: var(--white); }
   .deal .btn:hover { background: #1F4479; }
-  .deal .priv { color: #34527F; }
+  .deal .priv { color: #34527F; font-size: 14px; margin: 12px 0 0; }
   .deal a:focus-visible { outline-color: var(--navy); }
-
-  .bd { padding: 88px 0; }
-  .bd .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: end; }
-  .bd h2 { font-weight: 900; font-size: 40px; line-height: 1.1; }
-  .bd p { font-size: 19px; margin-top: 14px; max-width: 32em; color: var(--soft); }
-  .bd .go { font-weight: 900; font-size: 19px; color: var(--sky); }
 
   footer { background: var(--navy-deep); padding: 48px 0 56px; font-size: 15px; color: var(--soft); }
   footer .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; }
@@ -137,17 +127,17 @@
     body { font-size: 17px; }
     header nav { display: none; }
     header .btn { margin-left: auto; }
-    .hero .wrap, .ex, .ex.flip, .month .wrap, .deal .wrap, .bd .wrap, footer .wrap { grid-template-columns: 1fr; gap: 36px; }
+    .hero .wrap, .why .wrap, .five .wrap, .how .cols, .deal .wrap, footer .wrap { grid-template-columns: 1fr; gap: 36px; }
+    .hero { padding-bottom: 72px; }
     .hero h1 { font-size: 44px; margin-top: 8px; }
     .hero .lede { font-size: 19px; }
-    .phone { justify-self: center; width: 310px; }
-    .phone + .cap { grid-column: 1; justify-self: center; width: 310px; margin-top: -20px; }
-    .ex.flip .mail { order: 0; }
-    .notes { position: static; }
-    .work h2, .month h2 { font-size: 34px; }
-    .month h2 { position: static; }
-    .day { grid-template-columns: 1fr; gap: 6px; }
+    .office { justify-self: center; width: 300px; }
+    .why h2, .five h2, .how h2 { font-size: 34px; }
+    .five h2 { position: static; }
+    .fact .num { font-size: 72px; }
+    .row { grid-template-columns: 1fr; gap: 6px; }
     .price .num { font-size: 72px; }
+    .go h3 { font-size: 26px; }
   }
 </style>
 </head>
@@ -156,7 +146,7 @@
 <header>
   <div class="wrap">
     <a href="/" aria-label="Myrven home"><img src="myrven-lockup-white.svg" alt="Myrven" width="132"></a>
-    <nav><a href="#examples">Example emails</a><a href="#month">The five emails</a><a href="#price">Price</a></nav>
+    <nav><a href="#emails">The five emails</a><a href="#how">How it works</a><a href="#price">Price</a></nav>
     <a class="btn" href="https://tally.so/r/jeyKxa">Talk to us</a>
   </div>
 </header>
@@ -165,7 +155,7 @@
   <div class="wrap">
     <div>
       <h1>Bring back the customers who only bought <em>once.</em></h1>
-      <p class="lede">We build the five automatic emails a small online shop needs, write them in your shop's voice, and look after them every month. You keep running the shop.</p>
+      <p class="lede">People sign up to your shop, look around, leave a basket or buy once, and then they get busy. We set up five automatic emails that follow each of them up at the right moment, in your shop's voice, and we look after them every month. You keep running the shop.</p>
       <a class="btn" href="https://tally.so/r/jeyKxa">Talk to us about your shop</a>
       <p class="priv">We only use your details to call you about your shop. We never share or sell them.</p>
       <div class="who">
@@ -173,72 +163,71 @@
         <b>Built in</b><span>Klaviyo, connected to your Shopify store.</span>
       </div>
     </div>
-    <div class="phone"><div class="scr"><div class="ios"><span>9:41</span><i></i><span>5G</span></div><p class="mailbar">&lsaquo; Inbox</p><div class="mailhead"><p class="subj">We printed your receipt already</p><div class="from"><span class="av" style="background:#23163F">cw</span><div><b>Crunchwick</b><span>To: Sam</span></div><time>20:15</time></div></div><img src="img/email-crunchwick.jpg" alt="An example basket reminder email from a made-up crisp brand, showing a printed receipt stamped unpaid"></div></div>
-    <p class="cap">Example email. Crunchwick is a made-up shop.</p>
+    <div class="office">
+      <div class="frame"><img src="img/reuben-office.jpg" width="720" height="1133" alt="Reuben, the host of our videos, at his desk inside an inbox on a phone screen, with a notification saying your welcome email just went out"></div>
+      <p>Reuben, from our videos, at work in Myrven's office: your customers' inbox.</p>
+    </div>
   </div>
 </section>
 
-<section class="work" id="examples">
+<section class="why">
   <div class="wrap">
-    <h2>Three made-up shops, one email each, built the way we'd build yours.</h2>
-    <p class="intro">The shops and product pictures are invented. For your shop we use your real photos and your own wording. The notes say why each part is there.</p>
-
-    <div class="ex">
-      <div class="mail"><div class="chrome"><i></i><i></i><i></i></div><div class="mailhead"><p class="subj">Two scoops left. Roughly.</p><div class="from"><span class="av" style="background:#121417">CF</span><div><b>Coldforge</b><span>To: Jay</span></div><time>09:12</time></div></div><img src="img/email-coldforge.jpg" alt="Example reorder email from Coldforge, a made-up supplement brand, headed Two scoops left. Roughly, with a photo of an open pouch" ></div>
-      <div class="notes">
-        <p class="kind">Supplements, reorder reminder</p>
-        <h3>Coldforge admits it's guessing.</h3>
-        <ul>
-          <li>"Roughly" is the honest part. The email can't see inside the pouch, so it says when the pouch arrived and does the maths in the open.</li>
-          <li>Two choices laid out like a price list, with the saving on the subscribe option.</li>
-          <li>One button. The shaker sits under it as a small extra, so it never competes with the reorder.</li>
-          <li>Everything you need to read is live text, so it still works when pictures are blocked.</li>
-        </ul>
-      </div>
+    <div class="body">
+      <h2>You've already done the hard part.</h2>
+      <p>Someone found your shop and liked it enough to sign up, fill a basket or buy. Your ads and your product pages got them that far. Whether they come back is down to what lands in their inbox next.</p>
+      <p>If nothing does, they move on to the next shop. These five emails make sure something does, every time, without you having to remember.</p>
     </div>
-
-    <div class="ex flip">
-      <div class="mail"><div class="chrome"><i></i><i></i><i></i></div><div class="mailhead"><p class="subj">Juno is officially part of the pack</p><div class="from"><span class="av" style="background:#2E4A35">B&amp;B</span><div><b>Bramble &amp; Biscuit</b><span>To: Maya</span></div><time>18:40</time></div></div><img src="img/email-bramble.jpg" alt="Example welcome email from Bramble and Biscuit, a made-up dog treat bakery, with a member tag for a dog called Juno" ></div>
-      <div class="notes">
-        <p class="kind">Pet treats, welcome email</p>
-        <h3>Bramble &amp; Biscuit welcomes the dog, not the owner.</h3>
-        <ul>
-          <li>Sign-up asks for the dog's name, so the welcome can be about Juno. That one question makes the whole email feel personal.</li>
-          <li>The discount code is in live text with a real end date, so people can copy it and know when it runs out.</li>
-          <li>One product to start with, the bakery's most popular first bake, instead of the whole shop.</li>
-          <li>The reasons to trust the bakery go in one plain sentence, not a row of badges.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="ex">
-      <div class="mail"><div class="chrome"><i></i><i></i><i></i></div><div class="mailhead"><p class="subj">We printed your receipt already</p><div class="from"><span class="av" style="background:#23163F">cw</span><div><b>Crunchwick</b><span>To: Sam</span></div><time>20:15</time></div></div><img src="img/email-crunchwick.jpg" alt="Example basket reminder email from Crunchwick, a made-up crisp brand, with a receipt stamped unpaid" ></div>
-      <div class="notes">
-        <p class="kind">Snacks, basket reminder</p>
-        <h3>Crunchwick turns a left basket into a joke on a receipt.</h3>
-        <ul>
-          <li>A loud brand gets a loud email. The receipt shows exactly what's in the basket, so there's nothing to remember.</li>
-          <li>The free-delivery line gives a reason to add two more bags instead of a discount.</li>
-          <li>The products sit under the joke as real pictures, with prices that match the receipt.</li>
-        </ul>
-        <p class="made">All three are examples. The product pictures are computer-generated.</p>
-      </div>
+    <div class="fact">
+      <p class="num">$6.77</p>
+      <p>earned on average for every person sent a basket reminder, more than any other automatic email.</p>
+      <small>Klaviyo, <a href="https://www.klaviyo.com/blog/abandoned-cart-benchmarks">The abandoned cart benchmarks report: 2026 data</a>, 2 Oct 2026, from more than 110,000 Klaviyo customers. Figure in US dollars, as published.</small>
     </div>
   </div>
 </section>
 
-<section class="month" id="month">
+<section class="five" id="emails">
   <div class="wrap">
     <div class="side">
-      <h2>One shopper's first months with a shop that has all five.</h2>
-      <p>Each email goes to one person at the moment it fits. They sit alongside the sale emails you already send.</p>
+      <h2>The five emails, and what each one brings back.</h2>
+      <p>Each one goes to one person at the moment it fits, then runs on its own. They sit alongside any sale emails you already send.</p>
     </div>
     <div>
-      <div class="day"><p class="when">Day 0</p><div><h3>Welcome</h3><p>Sam signs up for the discount. The welcome arrives straight away with the code, the shop's story and one product to start with.</p></div></div>
-      <div class="day"><p class="when">Day 2</p><div><h3>Browse reminder</h3><p>Sam looks at the smoky paprika twice and leaves. A short note shows it again a few hours later.</p></div></div>
-      <div class="day"><p class="when">Day 3</p><div><h3>Basket reminder</h3><p>Sam adds four bags and doesn't pay. The basket comes back to Sam that evening, exactly as it was left.</p></div></div>
-      <div class="day"><p class="when">Day 4 to 30</p><div><h3>Thank-you and reorder</h3><p>Sam buys. A thank-you follows, then a reminder timed to when the bags are likely to run out.</p></div></div>
-      <div class="day"><p class="when">Month 3</p><div><h3>Win-back</h3><p>Sam goes quiet. Before Sam forgets the shop exists, an email gives a reason to come back.</p></div></div>
+      <div class="row"><p class="when">When someone signs up</p><div><h3>Welcome</h3><p>Turns a sign-up into a first order. It sends the code they asked for straight away, tells them who you are, and points them to one product to start with.</p></div></div>
+      <div class="row"><p class="when">When someone looks twice and leaves</p><div><h3>Browse reminder</h3><p>Puts the product they kept looking at back in front of them a few hours later, while they still remember why they wanted it.</p></div></div>
+      <div class="row"><p class="when">When someone leaves a basket</p><div><h3>Basket reminder</h3><p>Sends the basket back exactly as they left it, so finishing the order takes one tap. On average, this one earns the most of the five.</p></div></div>
+      <div class="row"><p class="when">After someone buys</p><div><h3>Thank-you and reorder</h3><p>Says thank you, then reminds them around the time they're likely to run out, so the second order comes to you and not to the supermarket shelf.</p></div></div>
+      <div class="row"><p class="when">When someone goes quiet</p><div><h3>Win-back</h3><p>Gives them a reason to come back before they forget your shop exists.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>How it works, from the first call to every month after.</h2>
+    <div class="cols">
+      <div>
+        <h3>Before anything goes live</h3>
+        <ol class="steps">
+          <li><span><b>Fill in the short form.</b> It takes about a minute.</span></li>
+          <li><span><b>One of our team calls you</b> to ask a few questions about your shop.</span></li>
+          <li><span><b>A thirty-minute video call.</b> If it's a fit, we show you which email we'd build first and what it costs.</span></li>
+          <li><span><b>We look at the emails you send now</b> and talk through your products and the way your shop speaks.</span></li>
+          <li><span><b>We write and build all five</b> in Klaviyo, using your own photos and wording.</span></li>
+          <li><span><b>You see every email in one go.</b> Nothing goes live until you've said yes.</span></li>
+          <li><span><b>We test every email from start to finish</b> and give you a date it goes live.</span></li>
+        </ol>
+      </div>
+      <div>
+        <div class="after">
+          <h3>Every month after</h3>
+          <p>We check every email still works, update them for new products and the time of year, and send you a short report on how they're doing.</p>
+          <p>When you message us, we reply within one working day.</p>
+        </div>
+        <div class="yours">
+          <h3>Your part</h3>
+          <p>Three calls, then a yes or a change for each email. We do the writing, the building, the testing and the checking.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -253,26 +242,12 @@
         <small>After that we look after them for a monthly fee, which we agree with you on the call before anything starts. Nothing goes live until you've seen every email and said yes.</small>
       </div>
     </div>
-    <div class="check">
-      <h3>What happens when you get in touch</h3>
-      <ol>
-        <li>Fill in the short form. It takes about a minute.</li>
-        <li>One of our team calls you to ask a few questions about your shop.</li>
-        <li>If it's a fit, we book a thirty-minute video call and show you which email we'd build first and what it costs.</li>
-      </ol>
+    <div class="go">
+      <h3>Find out which of the five your shop is missing.</h3>
+      <p>Fill in the short form and one of our team will call you. If it's a fit, we'll show you which email we'd build first on a thirty-minute video call.</p>
       <a class="btn" href="https://tally.so/r/jeyKxa">Talk to us about your shop</a>
       <p class="priv">We only use your details to call you about your shop. We never share or sell them.</p>
     </div>
-  </div>
-</section>
-
-<section class="bd">
-  <div class="wrap">
-    <div>
-      <h2>We take real shops' emails apart in public.</h2>
-      <p>Short videos where we rebuild a real welcome or basket email and show what we'd change. Watch a few before you book, so you know how we think.</p>
-    </div>
-    <p><a class="go" href="https://www.youtube.com/@trymyrven">Watch on YouTube</a></p>
   </div>
 </section>
 
@@ -282,6 +257,7 @@
       <img src="myrven-lockup-white.svg" alt="Myrven">
       <p>Automatic emails for small online shops.</p>
       <p><a href="mailto:hello@myrven.co.uk">hello@myrven.co.uk</a></p>
+      <p><a href="https://www.youtube.com/@trymyrven">Watch us take real shops' emails apart on YouTube</a></p>
       <p>&copy; 2026 Myrven</p>
     </div>
     <div>
