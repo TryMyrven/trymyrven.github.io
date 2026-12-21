@@ -52,18 +52,14 @@
   header nav a:hover { text-decoration: underline; }
   header .btn { padding: 11px 18px; font-size: 16px; white-space: nowrap; }
 
-  /* hero: the promise on the left, Reuben in his office (the inside of a phone) on the right */
+  /* hero: the promise, one column */
   .hero { padding: 32px 0 104px; }
-  .hero .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: start; }
+  .hero .wrap > div { max-width: 820px; }
   .hero h1 { font-weight: 900; font-size: 64px; line-height: 1.02; letter-spacing: -0.02em; margin-top: 64px; }
   .hero h1 em { font-style: normal; color: var(--sky); }
   .hero .lede { font-size: 21px; margin: 24px 0 30px; max-width: 30em; color: var(--soft); }
   .hero .who { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: auto 1fr; gap: 6px 28px; font-size: 16px; color: var(--soft); }
   .hero .who b { font-weight: 900; color: var(--white); }
-  .office { justify-self: end; width: 360px; }
-  .office .frame { background: #0A0F18; border-radius: 48px; padding: 11px; box-shadow: 0 30px 60px #00000055; }
-  .office img { border-radius: 38px; }
-  .office p { font-size: 14px; color: var(--soft); margin-top: 14px; }
 
   /* why it matters: one plain paragraph and one sourced figure */
   .why { background: var(--navy-deep); padding: 88px 0 96px; }
@@ -131,7 +127,6 @@
     .hero { padding-bottom: 72px; }
     .hero h1 { font-size: 44px; margin-top: 8px; }
     .hero .lede { font-size: 19px; }
-    .office { justify-self: center; width: 300px; }
     .why h2, .five h2, .how h2 { font-size: 34px; }
     .five h2 { position: static; }
     .fact .num { font-size: 72px; }
@@ -162,10 +157,6 @@
         <b>For</b><span>UK shops selling things people buy again: supplements, snacks, pet food, skincare, coffee.</span>
         <b>Built in</b><span>Klaviyo, connected to your Shopify store.</span>
       </div>
-    </div>
-    <div class="office">
-      <div class="frame"><img src="img/reuben-office.jpg" width="720" height="1133" alt="Reuben, the host of our videos, at his desk inside an inbox on a phone screen, with a notification saying your welcome email just went out"></div>
-      <p>Reuben, from our videos, at work in Myrven's office: your customers' inbox.</p>
     </div>
   </div>
 </section>
